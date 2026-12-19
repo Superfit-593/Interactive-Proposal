@@ -974,7 +974,7 @@ $('marquee').innerHTML = Array(12).fill(['Nutrition consultation included','Fina
 $('incl').innerHTML = CONFIG.included.map(i => `<li>${tick('#1F6B57')}<span><b>${i.name}</b><span>${i.sub}</span>${i.demo?`<a class="demo" href="${i.demo}" target="_blank" rel="noopener">${i.demoText}${OUT}</a>`:''}</span></li>`).join('');
 renderPackages(); renderAddons(); renderHc(); update();
 
-/* intro: the logo over the nebula; on tap we push in as the nebula melts into the page green */
+/* intro: nebula, then brand green, then a blurred page, then the page in focus */
 {
   const intro = $('intro'), btn = $('introBtn'), neb = intro.querySelector('.neb'), bloom = intro.querySelector('.bloom');
   const page = [...document.querySelectorAll('body>header,body>main,body>.bar')], moving = page.slice(0,2);
@@ -990,23 +990,26 @@ renderPackages(); renderAddons(); renderHc(); update();
     const svg = btn.querySelector('svg'), m = getComputedStyle(neb).transform, base = m === 'none' ? 1.04 : new DOMMatrix(m).a;
     neb.style.animation = 'none'; neb.style.transform = `scale(${base})`;
     svg.style.opacity = '.45';                                   // the logo turns see through
-    moving.forEach(el => { el.style.transform = 'scale(1.06)'; el.style.filter = 'blur(14px)'; });
-    const T = 2900, t0 = performance.now() + 420;
+    moving.forEach(el => { el.style.transform = 'scale(1.05)'; el.style.filter = 'blur(20px)'; });
+    const T = 3300, t0 = performance.now() + 380;
     const c = x => Math.max(0, Math.min(1, x)), inQ = x => x**3, outQ = x => 1-(1-x)**3, io = x => x<.5 ? 4*x**3 : 1-(-2*x+2)**3/2;
     const frame = now => {
       const k = c((now - t0)/T);
-      const z = inQ(c(k/.75));                                   // push forward into space
-      neb.style.opacity = String(1 - io(c((k-.08)/.52)));           // the nebula melts into the page green
-      neb.style.transform = `scale(${base + z*2.6})`;
-      neb.style.filter = `brightness(${1 + z*.9}) saturate(${1 + z*.4})`;
-      const L = io(c(k/.6));                                     // the logo flies past the camera
-      btn.style.transform = `scale(${1 + L*7})`;
-      btn.style.filter = `blur(${L*14}px)`;
-      btn.style.opacity = String(1 - c((k-.18)/.32));
-      bloom.style.opacity = String(Math.sin(Math.PI * c((k-.3)/.5)) * .35);    // a soft glow of brand light
-      intro.style.opacity = String(1 - outQ(c((k-.62)/.38)));
-      const p = outQ(c((k-.55)/.45));                            // the page settles into focus
-      moving.forEach(el => { el.style.transform = `scale(${1.06 - .06*p})`; el.style.filter = `blur(${14*(1-p)}px)`; });
+      // 1. push into the nebula while it melts into the brand green (0 to 0.36)
+      const a = c(k/.36), z = inQ(a);
+      neb.style.transform = `scale(${base + z*1.8})`;
+      neb.style.filter = `brightness(${1 + z*.6})`;
+      neb.style.opacity = String(1 - io(c((k-.04)/.32)));
+      const L = io(c(k/.32));
+      btn.style.transform = `scale(${1 + L*6})`;
+      btn.style.filter = `blur(${L*12}px)`;
+      btn.style.opacity = String(1 - c((k-.1)/.2));
+      bloom.style.opacity = String(Math.sin(Math.PI * c((k-.12)/.3)) * .3);
+      // 2. the green gives way to a blurred view of the page (0.42 to 0.64)
+      intro.style.opacity = String(1 - io(c((k-.42)/.22)));
+      // 3. the page sharpens into focus (0.64 to 1)
+      const p = outQ(c((k-.64)/.36));
+      moving.forEach(el => { el.style.transform = `scale(${1.05 - .05*p})`; el.style.filter = p >= 1 ? '' : `blur(${20*(1-p)}px)`; });
       if (k < 1) requestAnimationFrame(frame); else done();
     };
     requestAnimationFrame(frame);
