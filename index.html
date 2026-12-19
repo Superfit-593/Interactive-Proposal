@@ -373,6 +373,30 @@ h2{font-size:clamp(26px,3vw,36px);letter-spacing:-.032em;line-height:1.12}
 @media(max-width:350px){.party-btns{flex-direction:column}}
 h1{margin-top:44px}
 @media(min-width:1000px){h1{margin-top:68px}}
+.req .sub{margin-bottom:18px}
+.flds{display:grid;gap:10px}
+.fld{display:block;background:#fff;border-radius:14px;padding:9px 14px 8px;box-shadow:0 0 0 1px var(--line);transition:box-shadow .2s}
+.fld:focus-within{box-shadow:0 0 0 2px var(--mint-deep)}
+.fld span{display:block;font-size:12px;color:var(--muted)}
+.fld input{width:100%;border:0;background:none;padding:2px 0 0;font:500 16px/1.4 var(--font);color:var(--ink);outline:0}
+.letter{margin:18px 0 16px;background:#fff;border-radius:20px;box-shadow:0 1px 2px rgba(11,38,34,.04),0 22px 44px -26px rgba(11,38,34,.35);overflow:hidden}
+.l-head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 14px;padding:15px 20px;border-bottom:1px solid var(--line);font-size:13.5px;color:var(--muted);background:linear-gradient(180deg,#FBFAF7,#fff)}
+.l-head b{color:var(--ink);font-weight:500}
+.l-body{padding:6px 20px 20px;font-size:14.5px;line-height:1.55;max-height:min(34vh,340px);overflow-y:auto;font-variant-numeric:tabular-nums}
+.l-body p{margin-top:13px}
+.l-body .l-sec{margin-top:20px;font-size:13px;font-weight:600;color:var(--mint-deep)}
+.l-row{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--line)}
+.l-row b{font-weight:600}
+.l-row small,.l-total small{display:block;font-size:12.5px;color:var(--muted);font-weight:400;margin-top:1px}
+.l-amt{text-align:right;white-space:nowrap;font-weight:500}
+.l-total{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;padding:14px 0 4px;font-weight:600}
+.l-total b{font-size:24px;letter-spacing:-.03em;white-space:nowrap}
+.alt{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.alt a,.alt button{min-height:44px;display:flex;align-items:center;justify-content:center;border-radius:999px;background:rgba(11,38,34,.06);color:var(--ink);font-size:14.5px;font-weight:500;text-decoration:none;transition:background .2s}
+.alt a:hover,.alt button:hover{background:rgba(11,38,34,.1)}
+.alt-note{text-align:center;margin:12px 0 0}
+@media(min-width:520px){.flds{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:680px){#reviewSheet{width:min(640px,calc(100vw - 48px))}}
 </style>
 </head>
 <body>
@@ -614,12 +638,12 @@ function renderAddons(){
       <span class="addon-price"><b>${inr(a.price)}</b>per employee</span><span class="switch"></span>
     </button>`).join('') + `<div class="addon party"><span class="addon-txt"><span class="addon-name">${CONFIG.onRequest.name}</span><span class="addon-sub">${CONFIG.onRequest.sub}</span></span><span class="party-btns"><a class="ask solid" href="${CONFIG.onRequest.link}" target="_blank" rel="noopener">${CONFIG.onRequest.linkText}${OUT}</a><button class="ask" data-contact>Contact us</button></span></div>`;
 }
-const stepBtn = (i,d,who) => `<button data-step="${d}" data-i="${i}" aria-label="5 ${d>0?'more':'fewer'}${who?', '+who:' employees'}"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M5 12h14${d>0?'M12 5v14':''}" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>`;
+const stepBtn = (i,d,who) => `<button data-step="${d}" data-i="${i}" aria-label="1 ${d>0?'more':'fewer'}${who?', '+who:' employees'}"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M5 12h14${d>0?'M12 5v14':''}" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>`;
 function renderHc(){
   const inp = (g,i) => `<input class="n" ${i===0&&!isSplit()?'id="hcInput"':''} data-n="${i}" type="number" inputmode="numeric" min="0" max="${CONFIG.maxPerGroup}" value="${g.n}" aria-label="Number of employees${isSplit()?', '+gName(g):''}">`;
   $('hc').innerHTML = isSplit()
-    ? state.groups.map((g,i) => `<div class="hc-row"><div class="hc-who"><b>${gName(g)}</b><span data-pk="${i}"></span></div><div class="hc-edit">${inp(g,i)}<div class="hc-stepper">${stepBtn(i,-5,gName(g))}${stepBtn(i,5,gName(g))}</div></div></div>`).join('') + '<div class="hc-sum"><span>Total employees</span><b id="hcTotal"></b></div>'
-    : `<div class="hc-top"><div class="hc-val">${inp(cur(),0)}<span>employees</span></div><div class="hc-stepper">${stepBtn(0,-5)}${stepBtn(0,5)}</div></div><input id="hcRange" type="range" min="10" max="1000" step="5" aria-label="Number of employees slider">`;
+    ? state.groups.map((g,i) => `<div class="hc-row"><div class="hc-who"><b>${gName(g)}</b><span data-pk="${i}"></span></div><div class="hc-edit">${inp(g,i)}<div class="hc-stepper">${stepBtn(i,-1,gName(g))}${stepBtn(i,1,gName(g))}</div></div></div>`).join('') + '<div class="hc-sum"><span>Total employees</span><b id="hcTotal"></b></div>'
+    : `<div class="hc-top"><div class="hc-val">${inp(cur(),0)}<span>employees</span></div><div class="hc-stepper">${stepBtn(0,-1)}${stepBtn(0,1)}</div></div><input id="hcRange" type="range" min="10" max="1000" step="1" aria-label="Number of employees slider">`;
 }
 
 function linesHtml(c){
@@ -712,14 +736,41 @@ function renderReview(){
     <p class="q-note">These are starting rates. The final number is agreed with you on your confirmed headcount and scope.</p>
     <button class="cta full" data-request>Request the formal proposal</button><button class="ghost" data-close>Keep adjusting</button></div>`;
 }
-function summaryText(){
-  const c = calc();
-  return ['SuperShyft corporate health programme','',
-    `Employees: ${num(c.hc)}`,
-    ...c.rows.map(({g,p}) => `${isSplit()?gName(g):'Package'}: ${p.name}, ${num(g.n)} x ${inr(p.price)} = ${inr(p.price*g.n)} (${p.panels.length} panels, ${p.params} parameters)`),
-    `Included: ${CONFIG.included.map(i=>i.name).join(', ')}`,
-    `Extras: ${c.addons.length ? c.addons.map(a=>`${a.name} (${inr(a.price)} per employee)`).join(', ') : 'None'}`,
-    `Total: ${inr(c.total)} excluding GST (${inr(c.each)} per employee${isSplit()?' on average':''})`,'','Please send us the formal proposal.'].join('\n');
+const esc = t => String(t).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const pn = p => p.name.replace(' · ', ' ');
+const me = { name:'', company:'', phone:'' };
+/* one model, written out as plain text, as an HTML email and as the preview */
+function request(){
+  const c = calc(), co = me.company.trim();
+  const pk = c.rows.map(({g,p}) => ({ who: isSplit() ? `${gName(g)} (${num(g.n)})` : `${num(g.n)} employees`, what:`${pn(p)}, ${p.params} parameters`, calc:`${num(g.n)} × ${inr(p.price)}`, amt:inr(p.price*g.n) }));
+  const ex = c.addons.map(a => ({ who:a.name, what:'', calc:`${num(c.hc)} × ${inr(a.price)}`, amt:inr(a.price*c.hc) }));
+  const sign = [me.name, co, me.phone].map(x => x.trim()).filter(Boolean);
+  return {
+    subject: `Proposal request: SuperShyft health programme for ${co || 'our team'}, ${num(c.hc)} employees`,
+    hello: 'Hello SuperShyft team,',
+    intro: `${co ? `We at ${co} would like` : 'We would like'} a formal proposal for a preventive health programme covering ${num(c.hc)} employees. Our selection is below.`,
+    sections: [['Packages', pk], ...(ex.length ? [['Extras', ex]] : [])],
+    included: 'Included with the programme: nutrition consultation, Bio-AI report, app access and organisation dashboard.',
+    total: inr(c.total), each: inr(c.each), avg: isSplit(),
+    ask: 'Please share the proposal with confirmed rates and the next steps to schedule the health camp.',
+    sign
+  };
+}
+function emailText(){
+  const q = request(), L = [q.hello, '', q.intro, ''];
+  q.sections.forEach(([t, rows]) => { L.push(t); rows.forEach(x => L.push(`• ${x.who}: ${x.what ? x.what + ', ' : ''}${x.calc} = ${x.amt}`)); L.push(''); });
+  L.push(q.included, '', `Estimated total: ${q.total} excluding GST`, `${q.avg ? 'Average' : 'Cost'} per employee: ${q.each}`, '', q.ask, '', 'Regards,', ...q.sign);
+  return L.join('\n');
+}
+function emailHtml(){
+  const q = request(), f = "font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.5;color:#1d1d1f";
+  const td = 'padding:8px 0;border-bottom:1px solid #e6e6e6;vertical-align:top';
+  const rows = rs => rs.map(x => `<tr><td style="${td}"><b>${esc(x.who)}</b>${x.what ? `<br><span style="color:#6e6e73">${esc(x.what)}</span>` : ''}</td><td style="${td};color:#6e6e73;text-align:right;white-space:nowrap;padding-left:24px">${esc(x.calc)}</td><td style="${td};text-align:right;white-space:nowrap;padding-left:24px">${esc(x.amt)}</td></tr>`).join('');
+  return `<div style="${f}"><p>${esc(q.hello)}</p><p>${esc(q.intro)}</p>
+<table style="border-collapse:collapse;${f};min-width:440px">${q.sections.map(([t,rs]) => `<tr><td colspan="3" style="padding:14px 0 4px;font-weight:bold">${t}</td></tr>${rows(rs)}`).join('')}
+<tr><td colspan="2" style="padding:12px 0 0;font-weight:bold">Estimated total, excluding GST</td><td style="padding:12px 0 0;text-align:right;font-weight:bold;white-space:nowrap">${q.total}</td></tr>
+<tr><td colspan="2" style="color:#6e6e73">${q.avg ? 'Average' : 'Cost'} per employee</td><td style="text-align:right;color:#6e6e73">${q.each}</td></tr></table>
+<p>${esc(q.included)}</p><p>${esc(q.ask)}</p><p>Regards,${q.sign.map(x => '<br>' + esc(x)).join('')}</p></div>`;
 }
 const mail = (sub,body) => `mailto:${CONFIG.contact.email}?subject=${encodeURIComponent(sub)}&body=${encodeURIComponent(body)}`;
 function renderContact(){
@@ -729,20 +780,43 @@ function renderContact(){
     <div class="ways"><a href="${mail(n+' enquiry', `Hello SuperShyft team,\n\nWe would like to know more about the ${n.toLowerCase()} for ${num(total())} employees.\n`)}">Email<b>${k.email}</b></a><a href="tel:${k.phone.replace(/ /g,'')}">Phone<b>${k.phone}</b></a></div>
     <button class="ghost" data-close>Close</button></div>`;
 }
+const field = (k, label, type, auto) => `<label class="fld"><span>${label}</span><input data-f="${k}" type="${type}" autocomplete="${auto}" value="${esc(me[k])}"></label>`;
 function renderRequest(){
-  $('reviewSheet').innerHTML = `<button class="x" data-close aria-label="Close">${X}</button><div class="sheet-in">
-    <h2>Your request is ready</h2><p class="sub">Email it to us or copy it, and we will reply with the formal proposal and agreed rates.</p>
-    <textarea class="summary-text" id="sumText" readonly aria-label="Request summary"></textarea>
-    <a class="cta full" href="${mail('Request for a formal proposal', summaryText())}">Email ${CONFIG.contact.email}</a><button class="ghost" data-copy>Copy request</button></div>`;
-  $('sumText').value = summaryText();
+  $('reviewSheet').innerHTML = `<div class="x-hold"><button class="x" data-close aria-label="Close">${X}</button></div><div class="sheet-in req">
+    <h2>Send your request</h2><p class="sub">Add your details and send it from your email. We reply with a formal proposal and confirmed rates.</p>
+    <div class="flds">${field('name','Your name','text','name')}${field('company','Company','text','organization')}${field('phone','Phone','tel','tel')}</div>
+    <article class="letter" aria-label="Email preview">
+      <div class="l-head"><span>To</span><b>${CONFIG.contact.email}</b><span>Subject</span><b id="lSub"></b></div>
+      <div class="l-body" id="lBody"></div>
+    </article>
+    <a class="cta full" id="mailGo">Email us</a>
+    <div class="alt"><a id="gmGo" target="_blank" rel="noopener">Gmail</a><a id="olGo" target="_blank" rel="noopener">Outlook</a><button data-copy>Copy email</button></div>
+    <p class="q-note alt-note">If no email app opens, use Gmail, Outlook or Copy email.</p></div>`;
+  refreshLetter();
   $('reviewSheet').focus();
 }
-async function copySummary(btn){
-  let ok = false;
-  try { await navigator.clipboard.writeText($('sumText').value); ok = true; }
-  catch(e){ $('sumText').select(); try { ok = document.execCommand('copy'); } catch(e2){} }
-  btn.textContent = ok ? 'Copied' : 'Text selected, copy it from above';
+function refreshLetter(){
+  const q = request(), t = emailText(), e = encodeURIComponent, to = CONFIG.contact.email;
+  $('lSub').textContent = q.subject;
+  $('lBody').innerHTML = `<p>${esc(q.hello)}</p><p>${esc(q.intro)}</p>
+    ${q.sections.map(([h,rs]) => `<p class="l-sec">${h}</p>${rs.map(x => `<div class="l-row"><span><b>${esc(x.who)}</b>${x.what ? `<small>${esc(x.what)}</small>` : ''}</span><span class="l-amt">${esc(x.amt)}<small>${esc(x.calc)}</small></span></div>`).join('')}`).join('')}
+    <div class="l-total"><span>Estimated total<small>Excluding GST, ${q.each} ${q.avg ? 'average ' : ''}per employee</small></span><b>${q.total}</b></div>
+    <p>${esc(q.included)}</p><p>${esc(q.ask)}</p><p>Regards,${q.sign.map(x => '<br>' + esc(x)).join('')}</p>`;
+  $('mailGo').href = `mailto:${to}?subject=${e(q.subject)}&body=${e(t)}`;
+  $('gmGo').href = `https://mail.google.com/mail/?view=cm&fs=1&to=${e(to)}&su=${e(q.subject)}&body=${e(t)}`;
+  $('olGo').href = `https://outlook.office.com/mail/deeplinkcompose?to=${e(to)}&subject=${e(q.subject)}&body=${e(t)}`;
 }
+async function copySummary(btn){
+  const text = `Subject: ${request().subject}\n\n${emailText()}`, html = emailHtml();
+  let ok = false;
+  try { await navigator.clipboard.write([new ClipboardItem({ 'text/plain': new Blob([text],{type:'text/plain'}), 'text/html': new Blob([html],{type:'text/html'}) })]); ok = true; }
+  catch(e){ try { await navigator.clipboard.writeText(text); ok = true; } catch(e2){
+    const t = document.createElement('textarea'); t.value = text; t.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(t); t.select();
+    try { ok = document.execCommand('copy'); } catch(e3){} t.remove(); } }
+  btn.textContent = ok ? 'Copied' : 'Copy blocked';
+  setTimeout(() => { if (btn.isConnected) btn.textContent = 'Copy email'; }, 2200);
+}
+document.addEventListener('input', e => { const k = e.target.dataset && e.target.dataset.f; if (k){ me[k] = e.target.value; refreshLetter(); } });
 
 /* sheets */
 let lastFocus = null;
