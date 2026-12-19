@@ -412,7 +412,7 @@ h1{margin-top:44px}
 .intro-logo{position:relative;z-index:3;width:clamp(132px,30vmin,236px);aspect-ratio:1;border-radius:50%;color:#fff;cursor:pointer;animation:logoIn 1.4s cubic-bezier(.2,.8,.2,1) .2s both;will-change:transform,opacity,filter}
 .intro-logo::before{content:"";position:absolute;inset:-45%;border-radius:50%;background:radial-gradient(circle,rgba(2,11,10,.5),rgba(2,11,10,0) 65%);pointer-events:none;transition:opacity .8s}
 .intro.go .intro-logo::before{opacity:0}
-.intro-logo svg{position:relative;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 22px rgba(143,224,192,.3));transition:opacity .5s ease}
+.intro-logo svg{position:relative;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 22px rgba(143,224,192,.3));transition:opacity .25s ease}
 .intro-logo:focus-visible{outline:2px solid var(--mint);outline-offset:14px}
 .intro .ring{transform-box:view-box;transform-origin:43.39px 43.87px;animation:spin 5s cubic-bezier(.65,0,.35,1) 1.2s infinite}
 .intro-hint{position:relative;z-index:3;font-size:14px;letter-spacing:.02em;color:rgba(243,239,231,.7);animation:hintIn 1s ease 1.8s both;transition:opacity .4s}
@@ -991,24 +991,24 @@ renderPackages(); renderAddons(); renderHc(); update();
     neb.style.animation = 'none'; neb.style.transform = `scale(${base})`;
     svg.style.opacity = '.45';                                   // the logo turns see through
     moving.forEach(el => { el.style.transform = 'scale(1.05)'; el.style.filter = 'blur(20px)'; });
-    const T = 3300, t0 = performance.now() + 380;
+    const T = 1950, t0 = performance.now() + 250;
     const c = x => Math.max(0, Math.min(1, x)), inQ = x => x**3, outQ = x => 1-(1-x)**3, io = x => x<.5 ? 4*x**3 : 1-(-2*x+2)**3/2;
     const frame = now => {
       const k = c((now - t0)/T);
-      // 1. push into the nebula while it melts into the brand green (0 to 0.36)
-      const a = c(k/.36), z = inQ(a);
+      // 1. push into the nebula while it melts into the brand green (first second)
+      const a = c(k/.51), z = inQ(a);
       neb.style.transform = `scale(${base + z*1.8})`;
       neb.style.filter = `brightness(${1 + z*.6})`;
-      neb.style.opacity = String(1 - io(c((k-.04)/.32)));
-      const L = io(c(k/.32));
+      neb.style.opacity = String(1 - io(c((k-.03)/.46)));
+      const L = io(c(k/.46));
       btn.style.transform = `scale(${1 + L*6})`;
       btn.style.filter = `blur(${L*12}px)`;
-      btn.style.opacity = String(1 - c((k-.1)/.2));
-      bloom.style.opacity = String(Math.sin(Math.PI * c((k-.12)/.3)) * .3);
-      // 2. the green gives way to a blurred view of the page (0.42 to 0.64)
-      intro.style.opacity = String(1 - io(c((k-.42)/.22)));
-      // 3. the page sharpens into focus (0.64 to 1)
-      const p = outQ(c((k-.64)/.36));
+      btn.style.opacity = String(1 - c((k-.08)/.27));
+      bloom.style.opacity = String(Math.sin(Math.PI * c((k-.1)/.4)) * .3);
+      // 2. the green gives way to a blurred page almost at once (150ms)
+      intro.style.opacity = String(1 - c((k-.513)/.077));
+      // 3. the page sharpens into focus (800ms)
+      const p = outQ(c((k-.59)/.41));
       moving.forEach(el => { el.style.transform = `scale(${1.05 - .05*p})`; el.style.filter = p >= 1 ? '' : `blur(${20*(1-p)}px)`; });
       if (k < 1) requestAnimationFrame(frame); else done();
     };
