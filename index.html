@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B2622">
+<title>SuperShyft Corporate Health Programme</title>
+<meta name="claude:search" content="Interactive SuperShyft corporate health proposal for employers. Open any of four blood test packages to see every panel and marker, choose separate packages for men, women, blue collar and white collar employees, add extras, set headcounts and watch the total update. Deep green and cream, works on phone and desktop.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap">
+<style>
+:root{
+  color-scheme:light;
+  --ink:#0B2622; --ink-2:#123B35;
+  --paper:#F6F3ED; --card:#FFFFFF;
+  --mint:#8FE0C0; --mint-deep:#1F6B57; --mint-soft:#E4F5EC; --cream:#F3EFE7;
+  --muted:rgba(11,38,34,.66); --line:rgba(11,38,34,.10); --line-2:rgba(11,38,34,.18);
+  --r-lg:26px; --r-md:18px;
+  --shadow:0 1px 2px rgba(11,38,34,.04), 0 12px 30px -12px rgba(11,38,34,.18);
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;min-width:0}
+html,body{margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased;padding-bottom:calc(110px + env(safe-area-inset-bottom));overflow-x:clip}
+body.lock{overflow:hidden}
+svg{display:block}
+button{font-family:inherit;border:0;background:none;padding:0;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #3BA583;outline-offset:2px}
+h1,h2,h3,p,ul{margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+
+/* hero */
+.hero{
+  background:radial-gradient(120% 90% at 12% -10%,#1C5A4C 0%,rgba(28,90,76,0) 55%),radial-gradient(90% 80% at 100% 0%,#16453C 0%,rgba(22,69,60,0) 60%),linear-gradient(180deg,#0B2622,#0A211E);
+  color:var(--cream);padding-top:calc(20px + env(safe-area-inset-top));overflow:hidden}
+.hero-top{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-mark{width:52px;height:52px;flex:0 0 52px}
+.brand-name{display:block;font-size:14px;letter-spacing:.12em;text-transform:uppercase;font-weight:600}
+.brand-sub{display:block;font-size:12px;color:rgba(243,239,231,.66);margin-top:3px}
+.hero-chip{white-space:nowrap;font-size:12px;font-weight:600;border:1px solid rgba(243,239,231,.25);border-radius:999px;padding:8px 13px;color:rgba(243,239,231,.85)}
+.eyebrow{margin:38px 0 12px;font-size:13px;font-weight:600;color:var(--mint)}
+h1{font-size:clamp(31px,5.2vw,58px);line-height:1.05;letter-spacing:-.028em;font-weight:600;}
+h1 span{display:block}
+.hero-sub{margin-top:18px;font-size:clamp(19px,2vw,25px);line-height:1.3;font-weight:600;letter-spacing:-.012em;max-width:32ch;text-wrap:balance}
+.hero-lead{margin-top:10px;font-size:clamp(16px,1.5vw,18px);line-height:1.5;color:rgba(243,239,231,.74);max-width:46ch}
+.hero-stats{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:16px;margin:30px 0 32px}
+.hero-stats b{display:block;font-size:clamp(21px,2.6vw,34px);font-weight:600;letter-spacing:-.02em;white-space:nowrap}
+.hero-stats span{font-size:13px;color:rgba(243,239,231,.66)}
+.marquee{border-top:1px solid rgba(243,239,231,.12);background:rgba(255,255,255,.03);overflow:hidden;padding:12px 0}
+.marquee-track{display:flex;width:max-content;animation:slide 60s linear infinite}
+.marquee-item{display:flex;align-items:center;gap:10px;white-space:nowrap;font-size:13px;font-weight:600;color:rgba(243,239,231,.78);padding-right:38px}
+.marquee-item i{width:5px;height:5px;border-radius:50%;background:var(--mint)}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* sections */
+.block{padding-top:38px}
+.sec-head{display:flex;align-items:center;gap:12px}
+.step{font-size:12px;font-weight:700;color:var(--mint-deep);background:var(--mint-soft);border-radius:999px;padding:5px 10px}
+h2{font-size:clamp(23px,2.4vw,28px);letter-spacing:-.02em;font-weight:600}
+.sec-note{margin:9px 0 18px;font-size:15px;line-height:1.5;color:var(--muted);max-width:60ch}
+
+/* packages */
+.pkgs{display:grid;gap:12px}
+.pkg{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);transition:box-shadow .22s,border-color .22s,transform .22s}
+.pkg-open{display:flex;flex-direction:column;gap:14px;text-align:left;width:100%;height:100%;padding:18px;border-radius:inherit}
+.pkg-row{padding-right:44px}
+.pkg-name{display:block;font-size:18px;font-weight:600;letter-spacing:-.01em;line-height:1.25}
+.pkg-meta{display:block;font-size:13.5px;color:var(--muted);margin-top:5px}
+.pkg-inc{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:12.5px;line-height:1.2;padding:6px 10px;border-radius:999px;background:rgba(11,38,34,.055);color:rgba(11,38,34,.8)}
+.pkg-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:auto;padding-top:2px}
+.pkg-price b{font-size:23px;font-weight:600;letter-spacing:-.02em}
+.pkg-price span{font-size:13px;color:var(--muted);margin-left:5px}
+.pkg-see{display:inline-flex;align-items:center;gap:5px;font-size:13.5px;font-weight:600;color:var(--mint-deep);white-space:nowrap}
+.pick{position:absolute;top:7px;right:7px;width:44px;height:44px;display:grid;place-items:center;border-radius:50%}
+.pick i{width:25px;height:25px;border-radius:50%;border:1.5px solid rgba(11,38,34,.35);display:grid;place-items:center;transition:.2s}
+.pick svg{width:13px;height:13px;opacity:0}
+.pkg.on{background:linear-gradient(160deg,#123B35,#0B2622);border-color:#0B2622;color:var(--cream);box-shadow:0 18px 40px -20px rgba(11,38,34,.65)}
+.pkg.on .pkg-meta,.pkg.on .pkg-price span{color:rgba(243,239,231,.7)}
+.pkg.on .tag{background:rgba(255,255,255,.11);color:rgba(243,239,231,.9)}
+.pkg.on .pkg-see{color:var(--mint)}
+.pkg.on .pick i{border-color:var(--mint);background:var(--mint)}
+.pkg.on .pick svg{opacity:1}
+@media(hover:hover){.pkg:hover{transform:translateY(-2px);box-shadow:var(--shadow)}.pkg-open:hover .pkg-see{text-decoration:underline;text-underline-offset:3px}}
+
+/* included */
+.incl{margin-top:14px;background:var(--mint-soft);border-radius:var(--r-md);padding:17px 18px}
+.incl h3{font-size:15px;font-weight:600}
+.incl ul{list-style:none;padding:0;margin-top:12px;display:grid;gap:12px}
+.incl li{display:flex;gap:10px;font-size:14.5px;line-height:1.35}
+.incl li svg{flex:0 0 18px;margin-top:1px}
+.incl b{display:block;font-weight:600}
+.incl li span span{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+
+/* extras */
+.addons{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow)}
+.addon{display:flex;align-items:center;gap:14px;padding:16px;border-bottom:1px solid var(--line);text-align:left;width:100%}
+.addon:last-child{border-bottom:0}
+.addon:focus-visible{outline-offset:-4px;border-radius:var(--r-lg)}
+.addon-txt{flex:1}
+.addon-name{font-size:15.5px;font-weight:600;display:flex;align-items:center;gap:7px;flex-wrap:wrap;line-height:1.3}
+.addon-sub{display:block;font-size:13.5px;color:var(--muted);margin-top:3px;line-height:1.35}
+.flag{font-size:12px;font-weight:600;color:var(--mint-deep);background:var(--mint-soft);border-radius:6px;padding:2px 7px}
+.addon-price{font-size:12px;color:var(--muted);text-align:right;line-height:1.3;white-space:nowrap}
+.addon-price b{display:block;font-size:15.5px;color:var(--ink);font-weight:600}
+.switch{width:48px;height:29px;border-radius:999px;background:rgba(11,38,34,.2);position:relative;flex:0 0 48px;transition:background .24s}
+.switch::after{content:"";position:absolute;top:2.5px;left:2.5px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.22);transition:transform .24s cubic-bezier(.3,1.3,.5,1)}
+.addon[aria-checked=true] .switch{background:var(--mint-deep)}
+.addon[aria-checked=true] .switch::after{transform:translateX(19px)}
+
+/* headcount */
+.hc{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:18px;box-shadow:var(--shadow)}
+.hc-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.hc-val{flex:1;flex-wrap:wrap;display:flex;align-items:baseline;gap:8px}
+.hc-val input{font:600 46px/1.1 var(--font);letter-spacing:-.035em;color:var(--ink);border:0;border-bottom:2px solid var(--line-2);border-radius:0;background:none;width:2.6em;padding:0;-moz-appearance:textfield;appearance:textfield}
+.hc-val input::-webkit-outer-spin-button,.hc-val input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.hc-val span{font-size:14px;color:var(--muted)}
+.hc-stepper{display:flex;gap:6px;background:rgba(11,38,34,.05);border-radius:999px;padding:5px}
+.hc-stepper button{width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 1px 2px rgba(11,38,34,.12)}
+input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:30px;margin:14px 0 4px;background:linear-gradient(90deg,var(--mint-deep) var(--fill,8%),rgba(11,38,34,.14) var(--fill,8%)) center/100% 5px no-repeat}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:#fff;border:1px solid rgba(11,38,34,.14);box-shadow:0 2px 8px rgba(11,38,34,.25);cursor:grab}
+input[type=range]::-moz-range-thumb{width:28px;height:28px;border:1px solid rgba(11,38,34,.14);border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(11,38,34,.25)}
+.hint{margin-top:12px;font-size:14px;line-height:1.5;color:var(--ink-2);background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.hint button{font-weight:600;color:var(--mint-deep);text-decoration:underline;text-underline-offset:3px;min-height:32px}
+[hidden]{display:none!important}
+.split{background:#fff;border:1px solid var(--line);border-radius:var(--r-md);padding:15px 16px;margin-bottom:12px}
+.split p{font-size:15px;font-weight:600}
+.split-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px}
+.split-btns button{min-height:44px;display:inline-flex;align-items:center;gap:9px;padding:0 16px 0 13px;border-radius:999px;border:1px solid var(--line-2);font-size:14.5px;font-weight:600}
+.split-btns i{width:19px;height:19px;border-radius:6px;border:1.5px solid rgba(11,38,34,.4);display:grid;place-items:center;flex:none}
+.split-btns [aria-pressed=true]{background:var(--mint-soft);border-color:#9AD3BD}
+.split-btns [aria-pressed=true] i{background:var(--mint-deep);border-color:var(--mint-deep)}
+.split-btns [aria-pressed=true] i::after{content:"";width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}
+.g-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.g-tabs button{text-align:left;padding:11px 14px;border-radius:14px;border:1px solid var(--line-2);background:#fff;font-size:13px;color:var(--muted);line-height:1.35}
+.g-tabs b{display:block;font-size:15px;font-weight:600;color:var(--ink)}
+.g-tabs [aria-pressed=true]{border-color:var(--mint-deep);box-shadow:inset 0 0 0 1.5px var(--mint-deep);background:var(--mint-soft)}
+.g-for{grid-column:1/-1;font-size:14px;color:var(--muted)}
+.g-for b{display:inline;font-size:inherit}
+.hc-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 0;border-bottom:1px solid var(--line)}
+.hc-row:first-child{padding-top:0}
+.hc-who{flex:1 1 130px;font-size:13.5px;color:var(--muted);line-height:1.4}
+.hc-who b{display:block;font-size:16px;font-weight:600;color:var(--ink)}
+.hc-edit{display:flex;align-items:center;gap:12px}
+.hc-edit input{font:600 26px/1.2 var(--font);letter-spacing:-.02em;text-align:right;width:3.4em;border:0;border-bottom:2px solid var(--line-2);border-radius:0;background:none;color:var(--ink);padding:2px 0;-moz-appearance:textfield;appearance:textfield}
+.hc-edit input::-webkit-outer-spin-button,.hc-edit input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.hc-sum{display:flex;justify-content:space-between;align-items:baseline;padding-top:15px;font-size:15px}
+.hc-sum b{font-size:26px;font-weight:600;letter-spacing:-.02em}
+.ask{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--mint-deep);color:var(--mint-deep);font-size:14.5px;font-weight:600;flex:none}
+.ways{display:grid;gap:10px;margin:4px 0 8px}
+.ways a{display:block;background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px 16px;color:var(--ink);text-decoration:none;font-size:13.5px}
+.ways b{display:block;font-size:17px;font-weight:600;overflow-wrap:anywhere}
+.ways a:hover{border-color:#9AD3BD}
+a.cta{text-decoration:none}
+.cta:disabled{opacity:.45;cursor:not-allowed}
+.nego{margin-top:16px;border-radius:var(--r-lg);padding:20px;background:linear-gradient(150deg,#0F332D,#0B2622);color:var(--cream)}
+.nego h3{font-size:17px;font-weight:600;letter-spacing:-.01em}
+.nego p{margin-top:7px;font-size:14px;line-height:1.5;color:rgba(243,239,231,.74);max-width:62ch}
+
+/* summary: bar on phone and tablet, side card on desktop */
+.side{display:none}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(246,243,237,.9);backdrop-filter:saturate(180%) blur(22px);-webkit-backdrop-filter:saturate(180%) blur(22px);border-top:1px solid var(--line);padding:12px 20px calc(12px + env(safe-area-inset-bottom))}
+.bar-in{max-width:1140px;margin:0 auto;display:flex;align-items:center;gap:14px}
+.bar-sum{flex:1;font-size:12px;color:var(--muted);line-height:1.35}
+.bar-sum b{font-size:21px;font-weight:600;letter-spacing:-.025em;display:block;color:var(--ink);line-height:1.2}
+.cta{background:var(--ink);color:var(--cream);border-radius:999px;min-height:48px;padding:0 21px;white-space:nowrap;font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px;transition:transform .18s,background .2s}
+.cta:active{transform:scale(.98)}
+.lines{display:grid}
+.q-line{display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14.5px;line-height:1.35}
+.q-line small{display:block;font-size:13px;color:var(--muted);margin-top:3px}
+.q-line b,.q-total b,.g-head button,.pkg-see,.cta,.addon-price,.hero-chip{flex:none}
+.q-line b{font-weight:600;white-space:nowrap}
+.q-line b.free{color:var(--mint-deep)}
+.q-total{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding:16px 0 4px;font-size:14px}
+.q-total b{font-size:30px;letter-spacing:-.03em;line-height:1}
+.q-note{font-size:13px;color:var(--muted);line-height:1.5;margin:8px 0 18px}
+.full{width:100%}
+.ghost{width:100%;min-height:48px;border-radius:999px;border:1px solid var(--line-2);font-size:14.5px;font-weight:600;margin-top:10px}
+
+/* sheets */
+.bg{position:fixed;inset:0;background:rgba(11,38,34,.5);z-index:60;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.bg.open{opacity:1;visibility:visible}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:61;background:var(--paper);border-radius:26px 26px 0 0;transform:translateY(102%);visibility:hidden;transition:transform .42s cubic-bezier(.3,1,.35,1),visibility .42s,opacity .25s;max-height:92vh;max-height:92dvh;overflow-y:auto;overscroll-behavior:contain;outline:0}
+.sheet.open{transform:none;visibility:visible}
+.sheet-in{padding:26px 20px calc(24px + env(safe-area-inset-bottom))}
+.sheet .sub{font-size:14.5px;color:var(--muted);margin:6px 44px 14px 0;line-height:1.45}
+.x{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;background:rgba(11,38,34,.07);display:grid;place-items:center;z-index:3}
+.summary-text{font:inherit;font-size:14px;line-height:1.55;width:100%;height:230px;border:1px solid var(--line-2);border-radius:14px;background:#fff;color:var(--ink);padding:14px;resize:vertical;margin-bottom:14px}
+
+/* package detail */
+.detail{height:92vh;height:92dvh}
+.d-x{position:sticky;top:0;height:0;z-index:5}
+.d-x .x{background:#fff;color:var(--ink);box-shadow:0 2px 10px rgba(0,0,0,.2)}
+.d-side{background:linear-gradient(160deg,#16473E,#0B2622 70%);color:var(--cream);padding:26px 20px 22px}
+.d-side h2{font-size:27px;line-height:1.12;padding-right:52px}
+.d-line{margin-top:9px;font-size:15px;line-height:1.5;color:rgba(243,239,231,.78);max-width:52ch}
+.d-nums{display:flex;gap:26px;margin-top:18px}
+.d-nums b{display:block;font-size:29px;font-weight:600;letter-spacing:-.03em;line-height:1.1}
+.d-nums span{font-size:13px;color:rgba(243,239,231,.7)}
+.d-with{list-style:none;padding:0;display:none}
+.d-main{padding:16px 20px 24px}
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:3px 20px}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;min-height:44px;padding:0 16px;border-radius:999px;font-size:14px;font-weight:600;background:rgba(11,38,34,.06)}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--cream)}
+.g-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:20px 0 8px}
+.g-head h3{font-size:17px;font-weight:600;letter-spacing:-.01em}
+.g-head button{font-size:14px;font-weight:600;color:var(--mint-deep);min-height:44px;white-space:nowrap}
+.pans{display:grid;gap:8px}
+.pan{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.pan.new{border-color:#9AD3BD}
+.pan-h{width:100%;display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:10px;text-align:left;padding:14px 15px;color:var(--ink)}
+.pan-h:focus-visible{outline-offset:-4px;border-radius:16px}
+.pan-h b{display:block;font-size:15.5px;font-weight:600}
+.pan-h small{display:block;font-size:13px;color:var(--muted);margin-top:3px;line-height:1.35}
+.count{font-size:13px;font-weight:600;color:var(--mint-deep);background:var(--mint-soft);border-radius:999px;padding:5px 10px;white-space:nowrap}
+.chev{transition:transform .2s}
+.pan-h[aria-expanded=true] .chev{transform:rotate(180deg)}
+.marks{list-style:none;margin:0;padding:0 15px 15px;display:flex;flex-wrap:wrap;gap:6px}
+.marks[hidden]{display:none}
+.marks li{font-size:13.5px;line-height:1.25;padding:7px 11px;border-radius:9px;background:rgba(11,38,34,.05)}
+.d-foot{position:sticky;bottom:0;z-index:4;background:var(--paper);border-top:1px solid var(--line);padding:12px 20px calc(12px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:14px}
+.d-foot div{flex:1;font-size:12.5px;color:var(--muted);line-height:1.35}
+.d-foot div b{display:block;font-size:20px;letter-spacing:-.02em;color:var(--ink);font-weight:600}
+
+@media(max-width:679px){.hc-who{flex-basis:100%}.hc-edit{flex:1;justify-content:space-between}.hc-edit input{text-align:left}}
+/* small phones */
+@media(max-width:380px){
+  .hero-chip{display:none}
+  .cta{padding:0 16px;font-size:14px}
+  .addon{gap:10px;padding:15px 13px}
+  .hc-val input{font-size:38px}
+}
+/* tablet */
+@media(min-width:680px){
+  h1{font-size:min(58px,calc((100vw - 100px)/18.4));white-space:nowrap}
+  h1 span{display:inline}
+  .wrap{padding:0 32px}
+  .pkgs{grid-template-columns:1fr 1fr}
+  .pkg:last-child:nth-child(odd){grid-column:1/-1}
+  .incl ul{grid-template-columns:1fr 1fr;gap:14px 24px}
+  .g-tabs{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+  .addon{padding:18px 20px}.addon-price{min-width:84px}
+  .hc{padding:24px}
+  .bar{padding-left:32px;padding-right:32px}
+  .sheet{left:50%;right:auto;bottom:auto;top:50%;width:min(560px,calc(100vw - 48px));border-radius:26px;max-height:min(88vh,860px);transform:translate(-50%,-46%);opacity:0;box-shadow:0 40px 90px -20px rgba(0,0,0,.45)}
+  .sheet.open{transform:translate(-50%,-50%);opacity:1}
+  .sheet-in{padding:28px}
+  .sheet.detail{width:min(700px,calc(100vw - 48px));height:min(88vh,860px)}
+  .d-side{padding:30px 28px 24px}.d-main{padding:18px 28px 28px}.d-foot{padding:14px 28px}
+  .tabs{margin:0 -28px;padding:3px 28px}
+}
+/* desktop */
+@media(min-width:1000px){
+  body{padding-bottom:72px}
+  .wrap{padding:0 40px}
+  .hero-grid{display:grid;grid-template-columns:1fr auto;align-items:end;gap:60px;padding:6px 0 44px}
+  .eyebrow{margin-top:52px}
+  .hero-stats{gap:0;margin:0 0 4px}
+  .hero-stats div{padding:2px 26px;border-left:1px solid rgba(243,239,231,.2)}
+  .hero-stats div:last-child{padding-right:0}
+  .layout{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:40px;align-items:start}
+  .block{padding-top:46px}
+  .bar{display:none}
+  .side{display:block;position:sticky;top:24px;margin-top:46px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:24px;box-shadow:var(--shadow);max-height:calc(100vh - 48px);overflow-y:auto}
+  .side h2{font-size:21px}
+  .side .cta{position:sticky;bottom:0;box-shadow:0 0 0 8px #fff}
+  .side .min{margin:12px 0 0}
+  .side .sub{font-size:14px;color:var(--muted);margin:5px 0 8px}
+  .sheet.detail{width:min(1120px,calc(100vw - 80px));height:min(86vh,800px);display:grid;grid-template-columns:320px 1fr;grid-template-rows:1fr auto;overflow:hidden}
+  .d-x{position:absolute;right:0;top:0}
+  .d-x .x{background:rgba(246,243,237,.95);box-shadow:none;border:1px solid var(--line)}
+  .d-side{grid-area:1/1;padding:36px 30px 20px;overflow-y:auto;background:linear-gradient(170deg,#1A5447,#0B2622)}
+  .d-side h2{font-size:32px;padding:0}
+  .d-nums{margin-top:24px}.d-nums b{font-size:40px}
+  .d-with{display:grid;gap:11px;margin-top:26px;padding-top:20px;border-top:1px solid rgba(243,239,231,.18);font-size:14px}
+  .d-with li{display:flex;gap:9px}
+  .d-foot{grid-area:2/1;position:static;flex-direction:column;align-items:stretch;background:#0B2622;border:0;padding:16px 30px 30px}
+  .d-foot div{color:rgba(243,239,231,.7);font-size:13.5px}
+  .d-foot div b{color:var(--cream);font-size:27px}
+  .d-foot .cta{background:var(--mint);color:var(--ink)}
+  .d-main{grid-area:1/2/3/3;overflow-y:auto;padding:16px 32px 32px;overscroll-behavior:contain}
+  .tabs{margin:0 48px 0 -3px;padding:3px}
+  .pan{display:grid;grid-template-columns:250px 1fr}
+  .pan-h{grid-template-columns:1fr;align-content:start;justify-items:start;gap:9px;padding:17px 18px;cursor:default}
+  .chev,.g-head button{display:none}
+  .marks{padding:17px 18px 17px 0;align-content:flex-start}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ===== polish: same colours and components, calmer spacing and finish ===== */
+:root{--font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter","Segoe UI",Roboto,Helvetica,Arial,sans-serif;--line:rgba(11,38,34,.075);--shadow:0 1px 2px rgba(11,38,34,.03),0 18px 40px -24px rgba(11,38,34,.2);--ease:cubic-bezier(.32,.72,0,1)}
+body{letter-spacing:-.011em}
+h1{letter-spacing:-.04em;line-height:1.04}
+h2{font-size:clamp(26px,3vw,36px);letter-spacing:-.032em;line-height:1.12}
+.sec-note{font-size:16px;margin:10px 0 22px}
+.eyebrow{margin-top:52px;font-size:14px}
+.hero-sub{letter-spacing:-.022em}
+.hero-stats{margin-top:38px;margin-bottom:40px}
+.hero-stats b{letter-spacing:-.035em}
+.marquee{padding:14px 0}.marquee-item{font-weight:500;color:rgba(243,239,231,.66)}
+.block{padding-top:56px}
+.split,.pkg,.hc,.addons,.incl,.nego,.side{border-radius:24px}
+.split,.pkg,.hc,.addons,.side{border-color:transparent;box-shadow:var(--shadow)}
+.split{padding:20px 22px}.split p{font-size:16px;letter-spacing:-.015em}
+.split-btns button{border-color:transparent;background:rgba(11,38,34,.05);font-weight:500;transition:background .25s}
+.g-tabs{gap:4px;padding:4px;background:rgba(11,38,34,.07);border-radius:20px}
+.g-tabs button{border:0;background:none;border-radius:16px;transition:background .25s}
+.g-tabs [aria-pressed=true]{background:#fff;box-shadow:0 2px 10px rgba(11,38,34,.12)}
+.g-for{display:none}
+.pkgs{gap:14px}
+.pkg-open{padding:24px;gap:16px}
+.pkg-name{font-size:21px;letter-spacing:-.025em}
+.pkg-meta{font-size:14.5px}
+.tag{font-size:13px;padding:7px 11px;background:rgba(11,38,34,.045)}
+.pkg-price b{font-size:29px;letter-spacing:-.04em}
+.pkg-price b{display:block;line-height:1.1}.pkg-price span{font-size:13.5px;margin:0}
+.pkg-see{font-weight:500;font-size:14.5px}
+.pick{top:12px;right:12px}.pick i{border-color:rgba(11,38,34,.22)}
+.pkg.on{box-shadow:0 26px 50px -28px rgba(11,38,34,.8)}
+.incl{padding:24px;margin-top:14px}.incl h3{font-size:17px;letter-spacing:-.018em}.incl ul{margin-top:16px;gap:16px}.incl li{font-size:15.5px}.incl li span span{font-size:14px;line-height:1.4}
+.addon{padding:19px 22px}.addon-name{font-size:17px;letter-spacing:-.018em}.addon-sub{font-size:14.5px}.addon-price b{font-size:17px;letter-spacing:-.02em}
+.switch{width:51px;height:31px;flex-basis:51px;background:rgba(11,38,34,.13)}
+.switch::after{top:2px;left:2px;width:27px;height:27px;box-shadow:0 3px 8px rgba(0,0,0,.15);transition:transform .35s var(--ease)}
+.addon[aria-checked=true] .switch::after{transform:translateX(20px)}
+.ask{border:0;background:var(--mint-soft);min-height:42px;font-weight:500;font-size:15px}
+.ask:hover{background:#D3EDE0}
+.hc{padding:24px 22px}.hc-val input{font-size:56px;border-bottom:0;letter-spacing:-.05em}.hc-val span{font-size:16px}
+.hc-edit input{border-bottom:0;font-size:27px}
+.hc-stepper{padding:4px;gap:4px}.hc-stepper button{box-shadow:0 1px 4px rgba(11,38,34,.12)}
+.hc-sum b{font-size:30px;letter-spacing:-.035em}
+.nego{padding:24px}.nego h3{font-size:19px;letter-spacing:-.022em}.nego p{font-size:15px}
+.cta{font-weight:500;font-size:16px}
+.cta:hover{background:#17483F}.d-foot .cta:hover{filter:none}
+.ghost{border-color:transparent;font-weight:500;margin-top:6px;font-size:15.5px}
+.ghost:hover{background:rgba(11,38,34,.05)}
+.q-line{font-size:15px;padding:13px 0}.q-line b{font-weight:500}
+.q-total{padding-top:20px}.q-total b{letter-spacing:-.045em}
+.bar-sum b{letter-spacing:-.035em}
+.sheet{transition:transform .5s var(--ease),visibility .5s,opacity .25s}
+.sheet-in h2{font-size:28px;letter-spacing:-.032em;padding-right:44px}
+.x{width:38px;height:38px}.x::after{content:"";position:absolute;inset:-3px}
+.summary-text,.ways a{border-color:transparent}
+.d-side h2{letter-spacing:-.035em}.d-nums b{letter-spacing:-.045em}
+.tabs button{font-weight:500}
+.g-head{margin:26px 0 12px}.g-head h3{font-size:20px;letter-spacing:-.025em}
+.pan,.pan.new{border-color:transparent;border-radius:18px}
+.pan-h b{font-size:16.5px;letter-spacing:-.016em}
+.count{font-weight:500}
+.marks li{font-size:14px;background:rgba(11,38,34,.04)}
+@media(max-width:679px){h1{font-size:clamp(36px,10.6vw,48px)}.hc-edit input{text-align:left}}
+@media(max-width:380px){.pkg-open{padding:20px}.hc-val input{font-size:46px}.addon{padding:17px 16px}}
+@media(min-width:680px){
+  h1{font-size:min(62px,calc((100vw - 100px)/17.9))}
+  .addon{padding:21px 26px}.hc{padding:28px 26px}.incl,.nego{padding:26px}
+  .sheet-in{padding:34px 36px 26px}
+}
+@media(min-width:1000px){
+  .eyebrow{margin-top:72px}.hero-grid{padding-bottom:60px}.hero-stats{margin:0 0 4px}
+  .block{padding-top:72px}.side{margin-top:72px;padding:26px}
+  .layout{gap:44px}
+  .d-foot .cta:hover{background:#A9EBD1}
+  .pan-h{padding:20px}.marks{padding:20px 20px 20px 0}
+}
+.party-btns{display:flex;gap:8px;flex:none}
+.ask{display:inline-flex;align-items:center;justify-content:center;gap:7px;text-decoration:none;white-space:nowrap}
+.ask.solid{background:var(--ink);color:var(--cream)}.ask.solid:hover{background:#17483F}
+.demo{display:inline-flex;align-items:center;gap:6px;min-height:40px;margin-bottom:-8px;font-size:14.5px;font-weight:600;color:var(--mint-deep);text-decoration:none}
+.demo:hover{text-decoration:underline;text-underline-offset:3px}
+.incl li a svg{flex:none;margin:0}
+@media(max-width:679px){.party{flex-direction:column;align-items:stretch}.party-btns{width:100%}.party-btns .ask{flex:1 1 auto;min-height:46px;padding:0 12px}}
+@media(max-width:350px){.party-btns{flex-direction:column}}
+h1{margin-top:44px}
+@media(min-width:1000px){h1{margin-top:68px}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <div class="brand">
+        <span class="brand-mark"><svg width="100%" height="100%" viewBox="0 0 87 88" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_3653_46028)">
+<path d="M0.578125 43.9307C1.34908 5.62392 47.1806 -13.3126 74.2925 14C82.0261 21.9023 86.4109 32.9044 86.2021 43.9307H84.8369C84.7726 28.0297 74.3889 12.9078 59.5721 7.20598C39.7201 -0.848871 16.2863 9.10125 8.53661 29.0898C6.66544 33.8039 5.75797 38.8793 5.83024 43.9307H0.578125Z" fill="white"/>
+<path d="M86.1702 43.8018C85.3992 82.1085 39.5677 101.045 12.4558 73.7324C4.73021 65.8301 0.337383 54.828 0.546183 43.8018H1.91141C1.97566 59.7027 12.3594 74.8246 27.1762 80.5264C47.0282 88.5813 70.462 78.6312 78.2117 58.6426C80.0829 53.9285 80.9903 48.8531 80.9181 43.8018H86.1702Z" fill="white"/>
+<path d="M20.8239 33.0088C21.0167 33.0088 21.113 33.1052 21.113 33.2979V34.5346C21.113 34.7274 21.0167 34.8237 20.8239 34.8237H15.612C15.363 34.8237 15.1863 34.888 15.0819 35.0165C14.9775 35.145 14.9293 35.3216 14.9293 35.5465V35.9882C14.9293 36.47 15.1542 36.719 15.6039 36.719H19.1776C19.9325 36.719 20.5027 36.9117 20.8801 37.2972C21.2576 37.6827 21.4503 38.2368 21.4503 38.9516V39.9956C21.4503 40.63 21.2656 41.1359 20.8882 41.5294C20.5188 41.9229 19.9325 42.1157 19.1455 42.1157H13.2429C13.0421 42.1157 12.9457 42.0193 12.9457 41.8266V40.5898C12.9457 40.3971 13.0421 40.3007 13.2429 40.3007H18.7681C19.017 40.3007 19.1937 40.2365 19.2981 40.108C19.4025 39.9795 19.4507 39.8028 19.4507 39.578V39.0479C19.4507 38.5661 19.2258 38.3171 18.7761 38.3171H15.2024C14.4475 38.3171 13.8773 38.1244 13.4999 37.7389C13.1144 37.3534 12.9297 36.7993 12.9297 36.0846V35.1369C12.9297 34.5025 13.1144 33.9966 13.4918 33.6031C13.8613 33.2096 14.4475 33.0168 15.2345 33.0168H20.8239V33.0088Z" fill="white"/>
+<path d="M23.8006 34.9688C23.9933 34.9688 24.0897 35.0651 24.0897 35.2659V39.0243C24.0897 39.3054 24.1058 39.5302 24.1379 39.7149C24.17 39.8996 24.2343 40.0442 24.3306 40.1486C24.427 40.261 24.5635 40.3333 24.7322 40.3815C24.9088 40.4297 25.1337 40.4538 25.4228 40.4538H27.4626C27.7517 40.4538 27.9846 40.4297 28.1613 40.3815C28.346 40.3333 28.4906 40.253 28.595 40.1486C28.6994 40.0442 28.7797 39.8916 28.8198 39.7149C28.86 39.5302 28.8841 39.3054 28.8841 39.0243V35.2739C28.8841 35.0731 28.9804 34.9768 29.1732 34.9768H30.4501C30.6428 34.9768 30.7392 35.0731 30.7392 35.2739V39.4901C30.7392 39.9559 30.691 40.3574 30.5866 40.6947C30.4822 41.032 30.3135 41.305 30.0726 41.5138C29.8317 41.7226 29.5185 41.8832 29.117 41.9716C28.7154 42.0679 28.2255 42.1161 27.6473 42.1161H25.3184C24.7322 42.1161 24.2343 42.0679 23.8407 41.9716C23.4472 41.8752 23.126 41.7226 22.8931 41.5138C22.6522 41.305 22.4835 41.032 22.3791 40.6947C22.2747 40.3574 22.2266 39.9639 22.2266 39.4901V35.2739C22.2266 35.0731 22.3229 34.9768 22.5237 34.9768H23.8006V34.9688Z" fill="white"/>
+<path d="M37.6149 34.9688C38.1931 34.9688 38.683 35.0169 39.0845 35.1213C39.486 35.2177 39.7992 35.3783 40.0401 35.5871C40.2811 35.7959 40.4497 36.069 40.5541 36.4063C40.6585 36.7435 40.7067 37.1371 40.7067 37.6109V39.482C40.7067 39.9478 40.6585 40.3494 40.5541 40.6867C40.4497 41.0239 40.2811 41.297 40.0401 41.5058C39.7992 41.7146 39.486 41.8752 39.0845 41.9635C38.683 42.0599 38.1931 42.1081 37.6149 42.1081H33.5192V44.694C33.5192 44.8867 33.4228 44.9831 33.2301 44.9831H31.9612C31.7604 44.9831 31.6641 44.8867 31.6641 44.694V37.6109C31.6641 37.1451 31.7122 36.7435 31.8166 36.4063C31.921 36.069 32.0897 35.7959 32.3306 35.5871C32.5715 35.3783 32.8847 35.2177 33.2782 35.1213C33.6718 35.025 34.1616 34.9688 34.7559 34.9688H37.6149ZM33.5192 40.5501H37.4302C37.7193 40.5501 37.9522 40.526 38.1288 40.4859C38.3135 40.4457 38.4581 40.3654 38.5625 40.253C38.6669 40.1406 38.7472 39.996 38.7874 39.8113C38.8275 39.6266 38.8516 39.4017 38.8516 39.1207V37.9642C38.8516 37.6992 38.8275 37.4663 38.7874 37.2816C38.7472 37.0969 38.6669 36.9443 38.5625 36.8399C38.4501 36.7355 38.3055 36.6552 38.1288 36.607C37.9441 36.5588 37.7112 36.5347 37.4302 36.5347H34.9326C34.6515 36.5347 34.4266 36.5588 34.2419 36.607C34.0572 36.6552 33.9127 36.7355 33.8083 36.8399C33.6958 36.9523 33.6236 37.0969 33.5834 37.2816C33.5433 37.4663 33.5192 37.6992 33.5192 37.9642V40.5501Z" fill="white"/>
+<path d="M47.4718 34.9688C47.9135 34.9688 48.2829 35.0089 48.572 35.0812C48.8612 35.1535 49.094 35.2739 49.2627 35.4426C49.4313 35.6112 49.5518 35.8361 49.6241 36.1091C49.6964 36.3822 49.7285 36.7114 49.7285 37.1049V38.3417C49.7285 38.6227 49.6642 38.8155 49.5438 38.9199C49.4233 39.0323 49.2386 39.0805 48.9816 39.0805H43.4565V39.3937C43.4565 39.8033 43.5528 40.0924 43.7456 40.2771C43.9383 40.4618 44.3157 40.5501 44.8859 40.5501H49.2627C49.4153 40.5501 49.4956 40.6304 49.4956 40.783V41.8752C49.4956 42.0278 49.4153 42.1081 49.2627 42.1081H44.7012C44.115 42.1081 43.6171 42.0599 43.2236 41.9635C42.83 41.8672 42.5088 41.7146 42.2759 41.5058C42.035 41.297 41.8664 41.0239 41.762 40.6867C41.6576 40.3494 41.6094 39.9559 41.6094 39.482V37.6109C41.6094 37.1451 41.6576 36.7435 41.762 36.4063C41.8664 36.069 42.035 35.7959 42.2759 35.5871C42.5169 35.3783 42.83 35.2177 43.2236 35.1213C43.6171 35.025 44.1069 34.9688 44.7012 34.9688H47.4718ZM43.4565 37.9241H47.6806C47.8252 37.9241 47.9055 37.8518 47.9055 37.6992V37.1531C47.9055 36.8881 47.8493 36.6954 47.7368 36.5829C47.6244 36.4705 47.4156 36.4143 47.1104 36.4143H44.8859C44.3238 36.4143 43.9463 36.5026 43.7456 36.6793C43.5528 36.856 43.4565 37.1531 43.4565 37.5707V37.9241Z" fill="white"/>
+<path d="M56.0653 34.968C56.2179 34.968 56.2982 35.0483 56.2982 35.2009V36.2931C56.2982 36.4457 56.2179 36.526 56.0653 36.526H53.7765C53.4955 36.526 53.2706 36.5501 53.0859 36.5982C52.9012 36.6464 52.7566 36.7267 52.6522 36.8311C52.5398 36.9436 52.4675 37.0881 52.4274 37.2728C52.3872 37.4575 52.3631 37.6904 52.3631 37.9554V41.8182C52.3631 42.011 52.2668 42.1073 52.074 42.1073H50.7971C50.5964 42.1073 50.5 42.011 50.5 41.8182V37.6021C50.5 37.1363 50.5482 36.7348 50.6526 36.3975C50.757 36.0602 50.9256 35.7871 51.1666 35.5783C51.4075 35.3695 51.7207 35.2089 52.1142 35.1125C52.5077 35.0162 52.9976 34.96 53.5918 34.96H56.0653V34.968Z" fill="white"/>
+<path d="M43.7692 45.2793C43.962 45.2793 44.0583 45.3757 44.0583 45.5684V46.8051C44.0583 46.9979 43.962 47.0943 43.7692 47.0943H38.5573C38.3083 47.0943 38.1316 47.1585 38.0272 47.287C37.9228 47.4155 37.8747 47.5922 37.8747 47.817V48.2587C37.8747 48.7406 38.0995 48.9895 38.5492 48.9895H42.1229C42.8778 48.9895 43.448 49.1822 43.8255 49.5677C44.2029 49.9532 44.3956 50.5073 44.3956 51.2221V52.2661C44.3956 52.9005 44.2109 53.4064 43.8335 53.7999C43.4641 54.1934 42.8778 54.3862 42.0908 54.3862H36.1882C35.9874 54.3862 35.8911 54.2898 35.8911 54.0971V52.8603C35.8911 52.6676 35.9874 52.5712 36.1882 52.5712H41.7134C41.9623 52.5712 42.139 52.507 42.2434 52.3785C42.3478 52.25 42.396 52.0733 42.396 51.8485V51.3184C42.396 50.8366 42.1711 50.5876 41.7214 50.5876H38.1477C37.3928 50.5876 36.8226 50.3949 36.4452 50.0094C36.0597 49.6239 35.875 49.0698 35.875 48.3551V47.3994C35.875 46.765 36.0597 46.2591 36.4372 45.8655C36.8066 45.472 37.3928 45.2793 38.1798 45.2793H43.7692Z" fill="white"/>
+<path d="M46.8553 44.6294C47.048 44.6294 47.1444 44.7258 47.1444 44.9185V47.2474H50.702C51.2802 47.2474 51.7701 47.2956 52.1716 47.4C52.5732 47.4964 52.8864 47.657 53.1273 47.8658C53.3682 48.0746 53.5369 48.3476 53.6413 48.6849C53.7457 49.0222 53.7939 49.4157 53.7939 49.8895V54.1057C53.7939 54.2984 53.6975 54.3948 53.5047 54.3948H52.2279C52.0351 54.3948 51.9387 54.2984 51.9387 54.1057V50.3393C51.9387 50.0742 51.9227 49.8414 51.8906 49.6566C51.8584 49.4719 51.7862 49.3194 51.6898 49.215C51.5934 49.1106 51.4569 49.0303 51.2802 48.9821C51.1035 48.9339 50.8787 48.9098 50.6056 48.9098H47.1364V54.1137C47.1364 54.3065 47.04 54.4028 46.8472 54.4028H45.5704C45.3776 54.4028 45.2812 54.3065 45.2812 54.1137V44.9185C45.2812 44.7258 45.3776 44.6294 45.5704 44.6294H46.8553Z" fill="white"/>
+<path d="M61.4865 47.2471C61.5828 47.2471 61.6471 47.2792 61.6712 47.3434C61.7033 47.4077 61.6953 47.488 61.6551 47.5683L58.8684 55.2939C58.5874 56.0729 57.9931 56.6993 57.2382 57.0285C57.2382 57.0285 57.2302 57.0285 57.2302 57.0366C56.917 57.1811 56.4753 57.2534 55.9131 57.2534H55.0056C54.8772 57.2534 54.7727 57.149 54.7727 57.0205V55.9524C54.7727 55.8239 54.8772 55.7195 55.0056 55.7195H55.7766C56.1059 55.7195 56.5877 55.6232 56.7001 55.4224L57.1418 54.1857C56.925 54.1696 56.7564 54.1134 56.6439 54.0331C56.5235 53.9447 56.4191 53.8082 56.3147 53.6315L54.1062 47.5763C54.066 47.488 54.058 47.4157 54.0901 47.3515C54.1223 47.2872 54.1865 47.2551 54.2748 47.2551H55.7686C55.9131 47.2551 56.0175 47.3193 56.0818 47.4398L57.6638 52.443C57.7361 52.5634 57.7843 52.6437 57.8244 52.6839C57.8646 52.7241 57.9128 52.7401 57.977 52.7401L59.7277 47.4318C59.792 47.3113 59.8883 47.2471 60.0409 47.2471H61.4865Z" fill="white"/>
+<path d="M63.962 47.2469V46.9738C63.962 46.5161 64.0022 46.1226 64.0825 45.7933C64.1628 45.4721 64.2993 45.199 64.5001 44.9902C64.7009 44.7814 64.9659 44.6288 65.3032 44.5325C65.6405 44.4361 66.0741 44.3799 66.5881 44.3799H67.7686C67.9212 44.3799 68.0015 44.4602 68.0015 44.6128V45.6809C68.0015 45.8334 67.9212 45.9138 67.7686 45.9138H66.9013C66.4757 45.9138 66.1866 46.0021 66.034 46.1707C65.8814 46.3394 65.8091 46.6044 65.8091 46.9738V47.2469H67.6963C67.8489 47.2469 67.9292 47.3272 67.9292 47.4798V48.5478C67.9292 48.7004 67.8489 48.7807 67.6963 48.7807H65.8091V54.0971C65.8091 54.2898 65.7127 54.3862 65.52 54.3862H64.2431C64.0504 54.3862 63.954 54.2898 63.954 54.0971V48.7807H62.7173C62.5647 48.7807 62.4844 48.7004 62.4844 48.5478V47.4798C62.4844 47.3272 62.5647 47.2469 62.7173 47.2469H63.962Z" fill="white"/>
+<path d="M70.1181 47.2469V45.5284C70.1181 45.3356 70.2144 45.2393 70.4072 45.2393H71.6921C71.8848 45.2393 71.9812 45.3356 71.9812 45.5284V47.2469H73.4749C73.6275 47.2469 73.7078 47.3273 73.7078 47.4798V48.5479C73.7078 48.7005 73.6275 48.7808 73.4749 48.7808H71.9812V51.8004C71.9812 52.1618 72.0535 52.4348 72.2061 52.6035C72.3506 52.7721 72.6397 52.8605 73.0734 52.8605H73.5552C73.7078 52.8605 73.7881 52.9408 73.7881 53.0933V54.1454C73.7881 54.298 73.7078 54.3783 73.5552 54.3783H72.7602C72.2382 54.3783 71.8126 54.3301 71.4753 54.2337C71.138 54.1373 70.8649 53.9848 70.6642 53.776C70.4634 53.5672 70.3188 53.3021 70.2385 52.9729C70.1582 52.6436 70.1181 52.2501 70.1181 51.7924V48.7728H68.8813C68.7287 48.7728 68.6484 48.6925 68.6484 48.5399V47.4798C68.6484 47.3273 68.7287 47.2469 68.8813 47.2469H70.1181Z" fill="white"/>
+<path d="M74.2927 13.9995C47.2129 -13.289 1.45366 5.58325 0.586337 43.8016H0.546183C0.337383 54.8279 4.73021 65.83 12.4558 73.7323C39.5355 101.021 85.2948 82.1566 86.1622 43.9301H86.1943C86.4111 32.9039 82.0183 21.9018 74.2927 13.9995ZM78.2117 58.6425C70.462 78.6391 47.0282 88.5812 27.1762 80.5263C12.3996 74.8405 2.03187 59.7829 1.91141 43.9301H5.83846C5.75815 38.8788 6.67366 33.8114 8.54482 29.0973C16.2945 9.10072 39.7283 -0.841365 59.5803 7.21349C74.3569 12.8993 84.7246 27.9569 84.8451 43.8097H80.9181C80.9903 48.853 80.0829 53.9204 78.2117 58.6425Z" fill="white"/>
+<path d="M20.8239 33.0088C21.0167 33.0088 21.113 33.1052 21.113 33.2979V34.5346C21.113 34.7274 21.0167 34.8237 20.8239 34.8237H15.612C15.363 34.8237 15.1863 34.888 15.0819 35.0165C14.9775 35.145 14.9293 35.3216 14.9293 35.5465V35.9882C14.9293 36.47 15.1542 36.719 15.6039 36.719H19.1776C19.9325 36.719 20.5027 36.9117 20.8801 37.2972C21.2576 37.6827 21.4503 38.2368 21.4503 38.9516V39.9956C21.4503 40.63 21.2656 41.1359 20.8882 41.5294C20.5188 41.9229 19.9325 42.1157 19.1455 42.1157H13.2429C13.0421 42.1157 12.9457 42.0193 12.9457 41.8266V40.5898C12.9457 40.3971 13.0421 40.3007 13.2429 40.3007H18.7681C19.017 40.3007 19.1937 40.2365 19.2981 40.108C19.4025 39.9795 19.4507 39.8028 19.4507 39.578V39.0479C19.4507 38.5661 19.2258 38.3171 18.7761 38.3171H15.2024C14.4475 38.3171 13.8773 38.1244 13.4999 37.7389C13.1144 37.3534 12.9297 36.7993 12.9297 36.0846V35.1369C12.9297 34.5025 13.1144 33.9966 13.4918 33.6031C13.8613 33.2096 14.4475 33.0168 15.2345 33.0168H20.8239V33.0088Z" fill="white"/>
+<path d="M23.8006 34.9688C23.9933 34.9688 24.0897 35.0651 24.0897 35.2659V39.0243C24.0897 39.3054 24.1058 39.5302 24.1379 39.7149C24.17 39.8996 24.2343 40.0442 24.3306 40.1486C24.427 40.261 24.5635 40.3333 24.7322 40.3815C24.9088 40.4297 25.1337 40.4538 25.4228 40.4538H27.4626C27.7517 40.4538 27.9846 40.4297 28.1613 40.3815C28.346 40.3333 28.4906 40.253 28.595 40.1486C28.6994 40.0442 28.7797 39.8916 28.8198 39.7149C28.86 39.5302 28.8841 39.3054 28.8841 39.0243V35.2739C28.8841 35.0731 28.9804 34.9768 29.1732 34.9768H30.4501C30.6428 34.9768 30.7392 35.0731 30.7392 35.2739V39.4901C30.7392 39.9559 30.691 40.3574 30.5866 40.6947C30.4822 41.032 30.3135 41.305 30.0726 41.5138C29.8317 41.7226 29.5185 41.8832 29.117 41.9716C28.7154 42.0679 28.2255 42.1161 27.6473 42.1161H25.3184C24.7322 42.1161 24.2343 42.0679 23.8407 41.9716C23.4472 41.8752 23.126 41.7226 22.8931 41.5138C22.6522 41.305 22.4835 41.032 22.3791 40.6947C22.2747 40.3574 22.2266 39.9639 22.2266 39.4901V35.2739C22.2266 35.0731 22.3229 34.9768 22.5237 34.9768H23.8006V34.9688Z" fill="white"/>
+<path d="M37.6149 34.9688C38.1931 34.9688 38.683 35.0169 39.0845 35.1213C39.486 35.2177 39.7992 35.3783 40.0401 35.5871C40.2811 35.7959 40.4497 36.069 40.5541 36.4063C40.6585 36.7435 40.7067 37.1371 40.7067 37.6109V39.482C40.7067 39.9478 40.6585 40.3494 40.5541 40.6867C40.4497 41.0239 40.2811 41.297 40.0401 41.5058C39.7992 41.7146 39.486 41.8752 39.0845 41.9635C38.683 42.0599 38.1931 42.1081 37.6149 42.1081H33.5192V44.694C33.5192 44.8867 33.4228 44.9831 33.2301 44.9831H31.9612C31.7604 44.9831 31.6641 44.8867 31.6641 44.694V37.6109C31.6641 37.1451 31.7122 36.7435 31.8166 36.4063C31.921 36.069 32.0897 35.7959 32.3306 35.5871C32.5715 35.3783 32.8847 35.2177 33.2782 35.1213C33.6718 35.025 34.1616 34.9688 34.7559 34.9688H37.6149ZM33.5192 40.5501H37.4302C37.7193 40.5501 37.9522 40.526 38.1288 40.4859C38.3135 40.4457 38.4581 40.3654 38.5625 40.253C38.6669 40.1406 38.7472 39.996 38.7874 39.8113C38.8275 39.6266 38.8516 39.4017 38.8516 39.1207V37.9642C38.8516 37.6992 38.8275 37.4663 38.7874 37.2816C38.7472 37.0969 38.6669 36.9443 38.5625 36.8399C38.4501 36.7355 38.3055 36.6552 38.1288 36.607C37.9441 36.5588 37.7112 36.5347 37.4302 36.5347H34.9326C34.6515 36.5347 34.4266 36.5588 34.2419 36.607C34.0572 36.6552 33.9127 36.7355 33.8083 36.8399C33.6958 36.9523 33.6236 37.0969 33.5834 37.2816C33.5433 37.4663 33.5192 37.6992 33.5192 37.9642V40.5501Z" fill="white"/>
+<path d="M47.4718 34.9688C47.9135 34.9688 48.2829 35.0089 48.572 35.0812C48.8612 35.1535 49.094 35.2739 49.2627 35.4426C49.4313 35.6112 49.5518 35.8361 49.6241 36.1091C49.6964 36.3822 49.7285 36.7114 49.7285 37.1049V38.3417C49.7285 38.6227 49.6642 38.8155 49.5438 38.9199C49.4233 39.0323 49.2386 39.0805 48.9816 39.0805H43.4565V39.3937C43.4565 39.8033 43.5528 40.0924 43.7456 40.2771C43.9383 40.4618 44.3157 40.5501 44.8859 40.5501H49.2627C49.4153 40.5501 49.4956 40.6304 49.4956 40.783V41.8752C49.4956 42.0278 49.4153 42.1081 49.2627 42.1081H44.7012C44.115 42.1081 43.6171 42.0599 43.2236 41.9635C42.83 41.8672 42.5088 41.7146 42.2759 41.5058C42.035 41.297 41.8664 41.0239 41.762 40.6867C41.6576 40.3494 41.6094 39.9559 41.6094 39.482V37.6109C41.6094 37.1451 41.6576 36.7435 41.762 36.4063C41.8664 36.069 42.035 35.7959 42.2759 35.5871C42.5169 35.3783 42.83 35.2177 43.2236 35.1213C43.6171 35.025 44.1069 34.9688 44.7012 34.9688H47.4718ZM43.4565 37.9241H47.6806C47.8252 37.9241 47.9055 37.8518 47.9055 37.6992V37.1531C47.9055 36.8881 47.8493 36.6954 47.7368 36.5829C47.6244 36.4705 47.4156 36.4143 47.1104 36.4143H44.8859C44.3238 36.4143 43.9463 36.5026 43.7456 36.6793C43.5528 36.856 43.4565 37.1531 43.4565 37.5707V37.9241Z" fill="white"/>
+<path d="M56.0653 34.968C56.2179 34.968 56.2982 35.0483 56.2982 35.2009V36.2931C56.2982 36.4457 56.2179 36.526 56.0653 36.526H53.7765C53.4955 36.526 53.2706 36.5501 53.0859 36.5982C52.9012 36.6464 52.7566 36.7267 52.6522 36.8311C52.5398 36.9436 52.4675 37.0881 52.4274 37.2728C52.3872 37.4575 52.3631 37.6904 52.3631 37.9554V41.8182C52.3631 42.011 52.2668 42.1073 52.074 42.1073H50.7971C50.5964 42.1073 50.5 42.011 50.5 41.8182V37.6021C50.5 37.1363 50.5482 36.7348 50.6526 36.3975C50.757 36.0602 50.9256 35.7871 51.1666 35.5783C51.4075 35.3695 51.7207 35.2089 52.1142 35.1125C52.5077 35.0162 52.9976 34.96 53.5918 34.96H56.0653V34.968Z" fill="white"/>
+<path d="M43.7692 45.2793C43.962 45.2793 44.0583 45.3757 44.0583 45.5684V46.8051C44.0583 46.9979 43.962 47.0943 43.7692 47.0943H38.5573C38.3083 47.0943 38.1316 47.1585 38.0272 47.287C37.9228 47.4155 37.8747 47.5922 37.8747 47.817V48.2587C37.8747 48.7406 38.0995 48.9895 38.5492 48.9895H42.1229C42.8778 48.9895 43.448 49.1822 43.8255 49.5677C44.2029 49.9532 44.3956 50.5073 44.3956 51.2221V52.2661C44.3956 52.9005 44.2109 53.4064 43.8335 53.7999C43.4641 54.1934 42.8778 54.3862 42.0908 54.3862H36.1882C35.9874 54.3862 35.8911 54.2898 35.8911 54.0971V52.8603C35.8911 52.6676 35.9874 52.5712 36.1882 52.5712H41.7134C41.9623 52.5712 42.139 52.507 42.2434 52.3785C42.3478 52.25 42.396 52.0733 42.396 51.8485V51.3184C42.396 50.8366 42.1711 50.5876 41.7214 50.5876H38.1477C37.3928 50.5876 36.8226 50.3949 36.4452 50.0094C36.0597 49.6239 35.875 49.0698 35.875 48.3551V47.3994C35.875 46.765 36.0597 46.2591 36.4372 45.8655C36.8066 45.472 37.3928 45.2793 38.1798 45.2793H43.7692Z" fill="white"/>
+<path d="M46.8553 44.6294C47.048 44.6294 47.1444 44.7258 47.1444 44.9185V47.2474H50.702C51.2802 47.2474 51.7701 47.2956 52.1716 47.4C52.5732 47.4964 52.8864 47.657 53.1273 47.8658C53.3682 48.0746 53.5369 48.3476 53.6413 48.6849C53.7457 49.0222 53.7939 49.4157 53.7939 49.8895V54.1057C53.7939 54.2984 53.6975 54.3948 53.5047 54.3948H52.2279C52.0351 54.3948 51.9387 54.2984 51.9387 54.1057V50.3393C51.9387 50.0742 51.9227 49.8414 51.8906 49.6566C51.8584 49.4719 51.7862 49.3194 51.6898 49.215C51.5934 49.1106 51.4569 49.0303 51.2802 48.9821C51.1035 48.9339 50.8787 48.9098 50.6056 48.9098H47.1364V54.1137C47.1364 54.3065 47.04 54.4028 46.8472 54.4028H45.5704C45.3776 54.4028 45.2812 54.3065 45.2812 54.1137V44.9185C45.2812 44.7258 45.3776 44.6294 45.5704 44.6294H46.8553Z" fill="white"/>
+<path d="M61.4865 47.2471C61.5828 47.2471 61.6471 47.2792 61.6712 47.3434C61.7033 47.4077 61.6953 47.488 61.6551 47.5683L58.8684 55.2939C58.5874 56.0729 57.9931 56.6993 57.2382 57.0285C57.2382 57.0285 57.2302 57.0285 57.2302 57.0366C56.917 57.1811 56.4753 57.2534 55.9131 57.2534H55.0056C54.8772 57.2534 54.7727 57.149 54.7727 57.0205V55.9524C54.7727 55.8239 54.8772 55.7195 55.0056 55.7195H55.7766C56.1059 55.7195 56.5877 55.6232 56.7001 55.4224L57.1418 54.1857C56.925 54.1696 56.7564 54.1134 56.6439 54.0331C56.5235 53.9447 56.4191 53.8082 56.3147 53.6315L54.1062 47.5763C54.066 47.488 54.058 47.4157 54.0901 47.3515C54.1223 47.2872 54.1865 47.2551 54.2748 47.2551H55.7686C55.9131 47.2551 56.0175 47.3193 56.0818 47.4398L57.6638 52.443C57.7361 52.5634 57.7843 52.6437 57.8244 52.6839C57.8646 52.7241 57.9128 52.7401 57.977 52.7401L59.7277 47.4318C59.792 47.3113 59.8883 47.2471 60.0409 47.2471H61.4865Z" fill="white"/>
+<path d="M63.962 47.2469V46.9738C63.962 46.5161 64.0022 46.1226 64.0825 45.7933C64.1628 45.4721 64.2993 45.199 64.5001 44.9902C64.7009 44.7814 64.9659 44.6288 65.3032 44.5325C65.6405 44.4361 66.0741 44.3799 66.5881 44.3799H67.7686C67.9212 44.3799 68.0015 44.4602 68.0015 44.6128V45.6809C68.0015 45.8334 67.9212 45.9138 67.7686 45.9138H66.9013C66.4757 45.9138 66.1866 46.0021 66.034 46.1707C65.8814 46.3394 65.8091 46.6044 65.8091 46.9738V47.2469H67.6963C67.8489 47.2469 67.9292 47.3272 67.9292 47.4798V48.5478C67.9292 48.7004 67.8489 48.7807 67.6963 48.7807H65.8091V54.0971C65.8091 54.2898 65.7127 54.3862 65.52 54.3862H64.2431C64.0504 54.3862 63.954 54.2898 63.954 54.0971V48.7807H62.7173C62.5647 48.7807 62.4844 48.7004 62.4844 48.5478V47.4798C62.4844 47.3272 62.5647 47.2469 62.7173 47.2469H63.962Z" fill="white"/>
+<path d="M70.1181 47.2469V45.5284C70.1181 45.3356 70.2144 45.2393 70.4072 45.2393H71.6921C71.8848 45.2393 71.9812 45.3356 71.9812 45.5284V47.2469H73.4749C73.6275 47.2469 73.7078 47.3273 73.7078 47.4798V48.5479C73.7078 48.7005 73.6275 48.7808 73.4749 48.7808H71.9812V51.8004C71.9812 52.1618 72.0535 52.4348 72.2061 52.6035C72.3506 52.7721 72.6397 52.8605 73.0734 52.8605H73.5552C73.7078 52.8605 73.7881 52.9408 73.7881 53.0933V54.1454C73.7881 54.298 73.7078 54.3783 73.5552 54.3783H72.7602C72.2382 54.3783 71.8126 54.3301 71.4753 54.2337C71.138 54.1373 70.8649 53.9848 70.6642 53.776C70.4634 53.5672 70.3188 53.3021 70.2385 52.9729C70.1582 52.6436 70.1181 52.2501 70.1181 51.7924V48.7728H68.8813C68.7287 48.7728 68.6484 48.6925 68.6484 48.5399V47.4798C68.6484 47.3273 68.7287 47.2469 68.8813 47.2469H70.1181Z" fill="white"/>
+<path d="M45.1602 4.97329C50.0669 4.97329 54.8372 5.89682 59.3505 7.72784H59.3585C73.7336 13.253 83.9005 27.8047 84.2539 43.2399H80.9051C80.7525 43.2399 80.6079 43.3041 80.5035 43.4085C80.3991 43.5129 80.3429 43.6575 80.3429 43.81C80.3831 46.2996 80.1743 48.7972 79.7326 51.2465C79.2829 53.712 78.5922 56.1292 77.6767 58.4341C77.6767 58.4341 77.6767 58.4341 77.6767 58.4421C76.2553 62.1202 74.2556 65.5333 71.742 68.593C69.3167 71.5403 66.4497 74.1181 63.2133 76.2463C60.0251 78.3504 56.5558 79.9726 52.8857 81.0808C49.1916 82.1971 45.377 82.7673 41.5624 82.7673C36.6556 82.7673 31.8853 81.8357 27.372 80.0127H27.364C12.9889 74.4876 2.82197 59.9358 2.46862 44.5007H5.81745C5.97003 44.5007 6.11459 44.4364 6.21899 44.332C6.32339 44.2276 6.3796 44.0831 6.3796 43.9305C6.33945 41.449 6.54825 38.9434 6.98994 36.494C7.43966 34.0286 8.13031 31.6113 9.04582 29.3065C9.04582 29.3065 9.04582 29.3065 9.04582 29.2985C10.4673 25.6204 12.4669 22.2073 14.9805 19.1476C17.4058 16.2003 20.2728 13.6224 23.5092 11.4943C26.6974 9.39824 30.1667 7.76799 33.8368 6.65975C37.5309 5.53544 41.3375 4.97329 45.1602 4.97329ZM45.1602 4.41113C29.5243 4.41113 14.4425 13.8232 8.52382 29.0977C6.65265 33.8118 5.74517 38.8872 5.81745 43.9305H1.89844C2.01087 59.7832 12.3786 74.8409 27.1632 80.5267C31.8451 82.43 36.7359 83.3214 41.5624 83.3214C57.1983 83.3214 72.28 73.9093 78.1987 58.6348C80.0699 53.9208 80.9773 48.8453 80.9051 43.802H84.8321C84.7197 27.9493 74.352 12.8916 59.5673 7.20584C54.8774 5.30255 49.9947 4.41113 45.1602 4.41113Z" fill="url(#paint0_linear_3653_46028)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_3653_46028" x1="1.89912" y1="43.8663" x2="84.8233" y2="43.8663" gradientUnits="userSpaceOnUse">
+<stop stop-color="#EDC472"/>
+<stop offset="0.4821" stop-color="#EBC178"/>
+<stop offset="1" stop-color="#D49635"/>
+</linearGradient>
+<clipPath id="clip0_3653_46028">
+<rect width="86.7322" height="86.7322" fill="white" transform="translate(0 0.5)"/>
+</clipPath>
+</defs>
+</svg></span>
+        <span><span class="brand-name">SuperShyft</span></span>
+      </div>
+    </div>
+        <h1><span>Your Health.</span> <span>Your Choices.</span> <span>Your Quote.</span></h1>
+    <div class="hero-grid">
+      <div>
+        <p class="hero-sub">Build a healthcare solution that works for your workforce.</p>
+        <p class="hero-lead">Select your services, customise your package and get a proposal tailored to your organisation.</p>
+      </div>
+      <div class="hero-stats">
+        <div><b id="statParams"></b><span>parameters</span></div>
+        <div><b id="statPkgs"></b><span>packages</span></div>
+        <div><b>1:1</b><span>nutrition consult</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
+</header>
+
+<main class="wrap layout">
+  <div>
+    <section class="block">
+      <div class="sec-head"><span class="step">01</span><h2>Choose a package</h2></div>
+      <p class="sec-note">Tap a package to see every panel and marker inside it. Use the circle to select it straight away.</p>
+      <div class="split">
+        <p id="splitQ">Different packages for different employees?</p>
+        <div class="split-btns" role="group" aria-labelledby="splitQ">
+          <button data-split="sex" aria-pressed="false"><i></i>Split men and women</button>
+          <button data-split="collar" aria-pressed="false"><i></i>Split blue and white collar</button>
+        </div>
+      </div>
+      <div id="groupTabs"></div>
+      <div class="pkgs" id="pkgs"></div>
+      <div class="hint" id="eliteHint" hidden></div>
+      <div class="incl"><h3>Included with every package, at no extra charge</h3><ul id="incl"></ul></div>
+    </section>
+
+    <section class="block">
+      <div class="sec-head"><span class="step">02</span><h2>Add what matters</h2></div>
+      <p class="sec-note">Switch on any extras you want. They cover every employee in the programme.</p>
+      <div class="addons" id="addons"></div>
+    </section>
+
+    <section class="block">
+      <div class="sec-head"><span class="step">03</span><h2>How many employees?</h2></div>
+      <p class="sec-note">Set the number you expect to cover.</p>
+      <div class="hc" id="hc"></div>
+      <div class="nego">
+        <h3>These are starting rates, not a fixed quote.</h3>
+        <p>Every number on this page moves with your headcount and scope.</p>
+      </div>
+    </section>
+  </div>
+
+  <aside class="side" aria-label="Your programme">
+    <h2>Your programme</h2>
+    <p class="sub" id="sideSub"></p>
+    <div id="sideLines"></div>
+    <button class="cta full" data-review>Review proposal</button>
+    <p class="q-note min" hidden></p>
+  </aside>
+</main>
+
+<div class="bar"><div class="bar-in">
+  <div class="bar-sum"><span id="barLabel"></span><b id="barTotal"></b><span id="barPer"></span></div>
+  <button class="cta" data-review>Review proposal</button>
+</div></div>
+
+<div class="bg" id="bg"></div>
+<div class="sheet detail" id="detailSheet" role="dialog" aria-modal="true" aria-labelledby="dTitle" tabindex="-1"></div>
+<div class="sheet" id="reviewSheet" role="dialog" aria-modal="true" aria-label="Proposal summary" tabindex="-1"></div>
+<div class="sheet" id="contactSheet" role="dialog" aria-modal="true" aria-label="Contact us" tabindex="-1"></div>
+
+<script>
+/* ===== EDIT HERE: panels, markers, packages, prices ===== */
+const PANELS = {
+  lipid:{ name:'Lipid Profile', about:'Cholesterol and heart risk', m:['Total Cholesterol','HDL Cholesterol (Direct)','LDL Cholesterol (Calculated)','VLDL Cholesterol','Non-HDL Cholesterol','Triglycerides','CHOL/HDL Ratio','LDL/HDL Ratio','HDL/LDL Ratio'] },
+  liver:{ name:'Liver Function Tests', about:'Liver enzymes, bilirubin and proteins', m:['SGOT (AST)','SGPT (ALT)','SGOT/SGPT Ratio','Alkaline Phosphatase','GGTP','Bilirubin Total','Bilirubin Direct','Bilirubin Indirect','Serum Proteins','Albumin','Globulin','A/G Ratio'] },
+  kidney:{ name:'Kidney Function Tests', about:'Filtration, waste clearance and electrolytes', m:['Creatinine','eGFR','Urea','BUN (Urea Nitrogen)','BUN/Creatinine Ratio','Urea/Creatinine Ratio','Uric Acid','Sodium','Potassium','Chlorides','Calcium Total','Phosphorus (Inorganic)'] },
+  iron:{ name:'Iron Profile', about:'Iron levels and how iron is carried', m:['Serum Iron','TIBC','UIBC','Transferrin Saturation'] },
+  thyroid:{ name:'Thyroid Profile', about:'Thyroid hormones that set metabolism', m:['Free T3','Free T4','TSH (Ultra-sensitive)'] },
+  haemo:{ name:'Complete Haemogram', about:'Red cells, white cells and platelets', m:['Haemoglobin','Red Blood Cells','RCC','PCV (Haematocrit)','MCV','MCH','MCHC','RDW','RDW-CV','Platelet Count','MPV','WBC Total Count','Neutrophils','Lymphocytes','Monocytes','Eosinophils','Basophils','Absolute Neutrophil Count','Absolute Lymphocyte Count','Absolute Monocyte Count','Absolute Eosinophil Count','Absolute Basophil Count','ESR (Automated)','GK Index','Mentzer Index'] },
+  diabetes:{ name:'Diabetes Profile', about:'Blood sugar control over time', m:['HbA1c','Average Blood Glucose'] },
+  vitamins:{ name:'Vitamins', about:'Energy, bone and nerve health', m:['Vitamin B12 (Cyanocobalamin)','Vitamin D Total (25-Hydroxy)'] },
+  inflam:{ name:'Inflammatory Markers', about:'Signs of inflammation and heart risk', m:['hs-CRP','Homocysteine','ESR (Erythrocyte Sedimentation Rate)'] },
+  sleep:{ name:'Sleep Markers', about:'Minerals linked to rest and recovery', m:['Magnesium','Zinc'] },
+  hormM:{ name:'Hormonal Health', about:'Strength, energy and recovery', m:['Total Testosterone'] },
+  hormW:{ name:'Hormonal Health', about:'Cycle, fertility and energy hormones', m:['LH','FSH','Prolactin','Total Testosterone'] },
+  urine:{ name:'Urine Routine and Microscopy', about:'Urinary tract, kidney and hydration signs', m:['Colour','Transparency','Volume','Specific Gravity','pH','Protein','Sugar','Ketone','Bile Pigments','Urobilinogen','Blood','Nitrite','Leucocyte Esterase','RBC','Pus Cells','Epithelial Cells','Casts','Crystals','Bacteria','Yeast Cells','Other Findings'] }
+};
+const CORE = ['lipid','liver','kidney','iron','thyroid','haemo','diabetes'];
+const CONFIG = {
+  packages: [
+    { id:'core', name:'Core', short:'Core', price:899, adds:CORE,
+      tags:['Lipid','Liver','Kidney','Iron','Thyroid','Haemogram','Diabetes'],
+      line:'The full baseline: organ health, blood health and blood sugar.' },
+    { id:'coreplus', name:'Core Plus', short:'Core Plus', price:1299, adds:['vitamins'], base:CORE, baseName:'Core',
+      tags:['Everything in Core','Vitamin B12','Vitamin D'],
+      line:'Everything in Core, plus Vitamin B12 and Vitamin D.' },
+    { id:'elite-m', name:'Elite Performance · Men', short:'Elite Men', price:2999, sex:'men', adds:['inflam','hormM','sleep','urine'], base:[...CORE,'vitamins'], baseName:'Core Plus',
+      tags:['Everything in Core Plus','Inflammation','Total testosterone','Magnesium and zinc','Urine routine'],
+      line:'Built for performance: adds inflammation, hormone, sleep and urine markers.' },
+    { id:'elite-w', name:'Elite Performance · Women', short:'Elite Women', price:2999, sex:'women', adds:['inflam','hormW','sleep','urine'], base:[...CORE,'vitamins'], baseName:'Core Plus',
+      tags:['Everything in Core Plus','Inflammation','LH, FSH, prolactin','Total testosterone','Magnesium and zinc','Urine routine'],
+      line:'Built for women: adds a fuller hormone panel alongside the performance markers.' }
+  ],
+  included: [
+    { name:'Nutrition consultation', sub:'1:1 with a nutritionist' },
+    { name:'Bio-AI report', sub:'For every employee covered' },
+    { name:'App access', sub:'Results in the SuperShyft app', demo:'https://demo.supershyft.com', demoText:'Try the app demo' },
+    { name:'Organisation dashboard', sub:'Detailed analysis of your workforce as a whole: health trends, risk distribution and participation', demo:'https://platform.demo.supershyft.com', demoText:'Try the dashboard demo' }
+  ],
+  addons: [
+    { id:'bags', name:'Wellness goodie bag', price:450, sub:'Handed to each employee on the day' },
+    { id:'doctor', name:'Onsite doctor consultation', price:400, sub:'1:1 with a doctor, same day as the camp' }
+  ],
+  onRequest: { name:'After party', sub:'Venue, food and hosting, planned around your team', link:'https://claude.ai/artifact/GRPPhi9NaxeX55ZkmCtDuC', linkText:'Experience it yourself' },
+  contact: { email:'support@supershyft.com', phone:'+91 82095 12559' },
+  minTotal: 10, maxPerGroup: 50000
+};
+/* ===== END EDIT ===== */
+
+const $ = id => document.getElementById(id);
+CONFIG.packages.forEach(p => {           // counts always come from the marker lists above
+  p.panels = [...p.adds, ...(p.base||[])];
+  p.params = p.panels.reduce((s,k) => s + PANELS[k].m.length, 0);
+});
+const state = { split:{sex:false,collar:false}, groups:[{ key:'all', sex:null, collar:null, pkg:'coreplus', n:120 }], active:0, addons:new Set(['doctor']), view:null, open:new Set() };
+const wide = matchMedia('(min-width:1000px)');
+
+const inr = n => '₹' + new Intl.NumberFormat('en-IN',{maximumFractionDigits:0}).format(Math.round(n));
+const num = n => new Intl.NumberFormat('en-IN').format(n);
+const cur = () => state.groups[state.active];
+const isSplit = () => state.groups.length > 1;
+const gName = g => {
+  const c = g.collar ? g.collar[0].toUpperCase()+g.collar.slice(1)+' collar' : '';
+  if (!g.sex) return c || 'All employees';
+  return c ? `${c} ${g.sex}` : g.sex[0].toUpperCase()+g.sex.slice(1);
+};
+const allowed = g => CONFIG.packages.filter(p => !p.sex || !g.sex || p.sex===g.sex);
+const total = () => state.groups.reduce((s,g) => s+g.n, 0);
+const pkgById = id => CONFIG.packages.find(p => p.id === id);
+const tick = (c,w=18) => `<svg width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="${c}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const X = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>`;
+const OUT = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" role="img" aria-label="opens in a new tab"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const CHEV = '<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+function calc(){
+  const hc = total(), rows = state.groups.map(g => ({ g, p:pkgById(g.pkg) })).filter(x => x.g.n > 0);
+  const addons = CONFIG.addons.filter(a => state.addons.has(a.id));
+  const sum = rows.reduce((s,x) => s + x.p.price*x.g.n, 0) + addons.reduce((s,a) => s + a.price*hc, 0);
+  return { hc, rows, addons, total:sum, each: hc ? sum/hc : 0 };
+}
+/* turn a split on or off, keeping the total and each group's package */
+function toggleSplit(dim){
+  const vals = dim==='sex' ? ['men','women'] : ['white','blue'], on = !state.split[dim];
+  const fix = g => { const p = pkgById(g.pkg); if (p.sex && g.sex && p.sex!==g.sex) g.pkg = CONFIG.packages.find(q => q.sex===g.sex).id; return g; };
+  if (on) state.groups = state.groups.flatMap(g => vals.map((v,i) => fix({ ...g, [dim]:v, n: i ? Math.floor(g.n/2) : Math.ceil(g.n/2) })));
+  else {
+    const out = [];
+    state.groups.forEach(g => { const o = { ...g, [dim]:null }, m = out.find(x => x.sex===o.sex && x.collar===o.collar); m ? m.n += g.n : out.push(o); });
+    state.groups = out;
+  }
+  const rank = g => (g.collar==='blue'?2:0) + (g.sex==='women'?1:0);
+  state.groups.sort((a,b) => rank(a)-rank(b));
+  state.split[dim] = on; state.active = 0;
+  if (!isSplit()) state.groups[0].n = Math.max(CONFIG.minTotal, state.groups[0].n);
+  renderPackages(); renderHc(); update();
+}
+
+function renderTabs(){
+  document.querySelectorAll('[data-split]').forEach(b => b.setAttribute('aria-pressed', state.split[b.dataset.split]));
+  $('groupTabs').innerHTML = !isSplit() ? '' : `<div class="g-tabs" role="group" aria-label="Choose which group you are picking for">${state.groups.map((g,i) => `<button data-group="${i}" aria-pressed="${i===state.active}"><b>${gName(g)}</b>${pkgById(g.pkg).short}</button>`).join('')}<div class="g-for">Now choosing a package for <b>${gName(cur())}</b></div></div>`;
+  const p = pkgById(cur().pkg), h = $('eliteHint');
+  h.hidden = !(p.sex && !cur().sex);
+  if (!h.hidden) h.innerHTML = `${p.short} is designed for ${p.sex}. <button data-split="sex">Split men and women</button> to give each the right Elite package.`;
+}
+function renderPackages(){
+  renderTabs();
+  $('pkgs').innerHTML = allowed(cur()).map(p => { const on = p.id===cur().pkg; return `
+    <div class="pkg ${on?'on':''}">
+      <button class="pkg-open" data-open="${p.id}" aria-haspopup="dialog">
+        <span class="pkg-row"><span class="pkg-name">${p.name}</span><span class="pkg-meta">${p.panels.length} panels · ${p.params} parameters</span></span>
+        <span class="pkg-inc">${p.tags.map(t => `<span class="tag">${t}</span>`).join('')}</span>
+        <span class="pkg-foot"><span class="pkg-price"><b>${inr(p.price)}</b><span>per employee</span></span><span class="pkg-see">See markers <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+      </button>
+      <button class="pick" data-pick="${p.id}" aria-pressed="${on}" aria-label="Select ${p.name}"><i>${tick('#0B2622',13)}</i></button>
+    </div>`; }).join('');
+}
+function renderAddons(){
+  $('addons').innerHTML = CONFIG.addons.map(a => `
+    <button class="addon" role="switch" aria-checked="${state.addons.has(a.id)}" data-addon="${a.id}">
+      <span class="addon-txt"><span class="addon-name">${a.name}</span><span class="addon-sub">${a.sub}</span></span>
+      <span class="addon-price"><b>${inr(a.price)}</b>per employee</span><span class="switch"></span>
+    </button>`).join('') + `<div class="addon party"><span class="addon-txt"><span class="addon-name">${CONFIG.onRequest.name}</span><span class="addon-sub">${CONFIG.onRequest.sub}</span></span><span class="party-btns"><a class="ask solid" href="${CONFIG.onRequest.link}" target="_blank" rel="noopener">${CONFIG.onRequest.linkText}${OUT}</a><button class="ask" data-contact>Contact us</button></span></div>`;
+}
+const stepBtn = (i,d,who) => `<button data-step="${d}" data-i="${i}" aria-label="5 ${d>0?'more':'fewer'}${who?', '+who:' employees'}"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M5 12h14${d>0?'M12 5v14':''}" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>`;
+function renderHc(){
+  const inp = (g,i) => `<input class="n" ${i===0&&!isSplit()?'id="hcInput"':''} data-n="${i}" type="number" inputmode="numeric" min="0" max="${CONFIG.maxPerGroup}" value="${g.n}" aria-label="Number of employees${isSplit()?', '+gName(g):''}">`;
+  $('hc').innerHTML = isSplit()
+    ? state.groups.map((g,i) => `<div class="hc-row"><div class="hc-who"><b>${gName(g)}</b><span data-pk="${i}"></span></div><div class="hc-edit">${inp(g,i)}<div class="hc-stepper">${stepBtn(i,-5,gName(g))}${stepBtn(i,5,gName(g))}</div></div></div>`).join('') + '<div class="hc-sum"><span>Total employees</span><b id="hcTotal"></b></div>'
+    : `<div class="hc-top"><div class="hc-val">${inp(cur(),0)}<span>employees</span></div><div class="hc-stepper">${stepBtn(0,-5)}${stepBtn(0,5)}</div></div><input id="hcRange" type="range" min="10" max="1000" step="5" aria-label="Number of employees slider">`;
+}
+
+function linesHtml(c){
+  const ppl = n => `${num(n)} ${n===1?'employee':'employees'}`;
+  return `<div class="lines">
+    ${c.rows.map(({g,p}) => `<div class="q-line"><span>${isSplit()?gName(g)+': '+p.short:p.name}<small>${ppl(g.n)} at ${inr(p.price)} each${isSplit()?'':`, ${p.params} parameters`}</small></span><b>${inr(p.price*g.n)}</b></div>`).join('')}
+    ${c.addons.map(a => `<div class="q-line"><span>${a.name}<small>${inr(a.price)} per employee</small></span><b>${inr(a.price*c.hc)}</b></div>`).join('')}
+    <div class="q-line"><span>Nutrition consultation and organisation dashboard</span><b class="free">Included</b></div>
+  </div>
+  <div class="q-total"><span>Total, excluding GST</span><b data-total>${inr(c.total)}</b></div>`;
+}
+
+/* the total counts to its new value when something changes */
+let shown = null, raf = 0;
+const still = matchMedia('(prefers-reduced-motion:reduce)');
+function rollTotal(to){
+  const put = v => { $('barTotal').textContent = inr(v); const t = $('sideLines').querySelector('[data-total]'); if (t) t.textContent = inr(v); };
+  cancelAnimationFrame(raf);
+  const from = shown; shown = to;
+  if (from===null || from===to || still.matches || document.hidden) return put(to);
+  const t0 = performance.now();
+  const step = now => { const k = Math.min(1,(now-t0)/450); shown = from+(to-from)*(1-(1-k)**3); put(k<1?shown:to); if (k<1) raf = requestAnimationFrame(step); else shown = to; };
+  raf = requestAnimationFrame(step);
+}
+function update(){
+  const c = calc(), low = c.hc < CONFIG.minTotal;
+  $('barPer').textContent = low ? `Minimum ${CONFIG.minTotal} employees` : inr(c.each) + (isSplit()?' average':' each') + ', excl. GST';
+  $('barLabel').textContent = isSplit() ? `${state.groups.length} groups · ${num(c.hc)} employees` : `${pkgById(cur().pkg).short} · ${num(c.hc)} employees`;
+  $('sideSub').textContent = `${num(c.hc)} employees, ${inr(c.each)} ${isSplit()?'on average':'each'}`;
+  $('sideLines').innerHTML = linesHtml(c) + '<p class="q-note">Starting rates, confirmed on your final headcount and scope.</p>';
+  rollTotal(c.total);
+  document.querySelectorAll('[data-review]').forEach(b => b.disabled = low);
+  const m = document.querySelector('.min'); m.hidden = !low; m.textContent = `Add at least ${CONFIG.minTotal} employees in total to continue.`;
+  document.querySelectorAll('[data-pk]').forEach(e => { const p = pkgById(state.groups[e.dataset.pk].pkg); e.textContent = `${p.short}, ${inr(p.price)} each`; });
+  if ($('hcTotal')) $('hcTotal').textContent = num(c.hc);
+  const rg = $('hcRange');
+  if (rg){ rg.value = c.hc; rg.style.setProperty('--fill', Math.min(100,(c.hc-10)/990*100) + '%'); const i = $('hcInput'); i.style.width = Math.max(3,String(c.hc).length)*.68 + 'em'; }
+}
+
+/* package detail */
+function showDetail(id){
+  const p = pkgById(id);
+  state.view = id;
+  state.open = new Set(p.base ? p.adds : [p.adds[0]]);
+  renderDetail();
+  openSheet('detailSheet');
+  const t = $('detailSheet').querySelector('.tabs'), a = t.querySelector('[aria-pressed=true]');
+  t.scrollLeft = a.offsetLeft - t.offsetLeft - (t.clientWidth - a.offsetWidth)/2;
+}
+function panHtml(k, isNew){
+  const x = PANELS[k], open = wide.matches || state.open.has(k), n = x.m.length;
+  return `<div class="pan ${isNew?'new':''}">
+    <button class="pan-h" data-pan="${k}" aria-expanded="${open}" aria-controls="m-${k}" ${wide.matches?'disabled':''}><span><b>${x.name}</b><small>${x.about}</small></span><span class="count">${n} ${n===1?'marker':'markers'}</span>${CHEV}</button>
+    <ul class="marks" id="m-${k}" ${open?'':'hidden'}>${x.m.map(t => `<li>${t}</li>`).join('')}</ul></div>`;
+}
+function renderDetail(){
+  const p = pkgById(state.view), on = p.id===cur().pkg;
+  const all = p.panels.every(k => state.open.has(k));
+  const toggle = `<button data-all>${all?'Close all':'Open all'}</button>`;
+  const count = ks => ks.reduce((s,k) => s+PANELS[k].m.length, 0);
+  $('detailSheet').innerHTML = `
+    <div class="d-x"><button class="x" data-close aria-label="Close">${X}</button></div>
+    <div class="d-side">
+      <h2 id="dTitle">${p.name.replace(" · ","<br>")}</h2>
+      <p class="d-line">${p.line}</p>
+      <div class="d-nums"><div><b>${p.params}</b><span>parameters</span></div><div><b>${p.panels.length}</b><span>panels</span></div></div>
+      <ul class="d-with">${CONFIG.included.map(i => `<li>${tick('#8FE0C0')}<span>${i.name} included</span></li>`).join('')}</ul>
+    </div>
+    <div class="d-main">
+      <div class="tabs" role="group" aria-label="Compare packages">${allowed(cur()).map(q => `<button data-tab="${q.id}" aria-pressed="${q.id===p.id}">${q.short}</button>`).join('')}</div>
+      <div class="g-head"><h3>${p.base ? `Added on top of ${p.baseName}: ${count(p.adds)} markers` : 'Every panel in Core'}</h3>${toggle}</div>
+      <div class="pans">${p.adds.map(k => panHtml(k, !!p.base)).join('')}</div>
+      ${p.base ? `<div class="g-head"><h3>Everything in ${p.baseName}: ${count(p.base)} markers</h3></div><div class="pans">${p.base.map(k => panHtml(k,false)).join('')}</div>` : ''}
+    </div>
+    <div class="d-foot"><div><b>${inr(p.price)}</b>per employee, excl. GST${isSplit()?`<br>For ${gName(cur())}`:''}</div>
+      <button class="cta" data-choose="${p.id}">${on ? tick('currentColor',16)+'Selected' : 'Choose '+p.short}</button></div>`;
+}
+function swapDetail(fn, focusSel){            // re-render without losing scroll or focus
+  const s = $('detailSheet'), m = s.querySelector('.d-main'), a = s.scrollTop, b = m.scrollTop, t = s.querySelector('.tabs').scrollLeft;
+  fn(); renderDetail();
+  s.scrollTop = a; s.querySelector('.d-main').scrollTop = b; s.querySelector('.tabs').scrollLeft = t;
+  const f = focusSel && s.querySelector(focusSel); if (f) f.focus({preventScroll:true});
+}
+
+/* review */
+function renderReview(){
+  const c = calc();
+  $('reviewSheet').innerHTML = `<button class="x" data-close aria-label="Close">${X}</button><div class="sheet-in">
+    <h2>Your programme</h2><p class="sub">${num(c.hc)} employees${isSplit()?` across ${c.rows.length} ${c.rows.length===1?'group':'groups'}`:''}</p>${linesHtml(c)}
+    <p class="q-note">These are starting rates. The final number is agreed with you on your confirmed headcount and scope.</p>
+    <button class="cta full" data-request>Request the formal proposal</button><button class="ghost" data-close>Keep adjusting</button></div>`;
+}
+function summaryText(){
+  const c = calc();
+  return ['SuperShyft corporate health programme','',
+    `Employees: ${num(c.hc)}`,
+    ...c.rows.map(({g,p}) => `${isSplit()?gName(g):'Package'}: ${p.name}, ${num(g.n)} x ${inr(p.price)} = ${inr(p.price*g.n)} (${p.panels.length} panels, ${p.params} parameters)`),
+    `Included: ${CONFIG.included.map(i=>i.name).join(', ')}`,
+    `Extras: ${c.addons.length ? c.addons.map(a=>`${a.name} (${inr(a.price)} per employee)`).join(', ') : 'None'}`,
+    `Total: ${inr(c.total)} excluding GST (${inr(c.each)} per employee${isSplit()?' on average':''})`,'','Please send us the formal proposal.'].join('\n');
+}
+const mail = (sub,body) => `mailto:${CONFIG.contact.email}?subject=${encodeURIComponent(sub)}&body=${encodeURIComponent(body)}`;
+function renderContact(){
+  const k = CONFIG.contact, n = CONFIG.onRequest.name;
+  $('contactSheet').innerHTML = `<button class="x" data-close aria-label="Close">${X}</button><div class="sheet-in">
+    <h2>Plan your ${n.toLowerCase()}</h2><p class="sub">Every one is built around your team, venue and budget. Talk to us and we will plan it with you.</p>
+    <div class="ways"><a href="${mail(n+' enquiry', `Hello SuperShyft team,\n\nWe would like to know more about the ${n.toLowerCase()} for ${num(total())} employees.\n`)}">Email<b>${k.email}</b></a><a href="tel:${k.phone.replace(/ /g,'')}">Phone<b>${k.phone}</b></a></div>
+    <button class="ghost" data-close>Close</button></div>`;
+}
+function renderRequest(){
+  $('reviewSheet').innerHTML = `<button class="x" data-close aria-label="Close">${X}</button><div class="sheet-in">
+    <h2>Your request is ready</h2><p class="sub">Email it to us or copy it, and we will reply with the formal proposal and agreed rates.</p>
+    <textarea class="summary-text" id="sumText" readonly aria-label="Request summary"></textarea>
+    <a class="cta full" href="${mail('Request for a formal proposal', summaryText())}">Email ${CONFIG.contact.email}</a><button class="ghost" data-copy>Copy request</button></div>`;
+  $('sumText').value = summaryText();
+  $('reviewSheet').focus();
+}
+async function copySummary(btn){
+  let ok = false;
+  try { await navigator.clipboard.writeText($('sumText').value); ok = true; }
+  catch(e){ $('sumText').select(); try { ok = document.execCommand('copy'); } catch(e2){} }
+  btn.textContent = ok ? 'Copied' : 'Text selected, copy it from above';
+}
+
+/* sheets */
+let lastFocus = null;
+function openSheet(id){
+  if (!document.querySelector('.sheet.open')) lastFocus = document.activeElement;
+  document.querySelectorAll('.sheet').forEach(s => s.classList.toggle('open', s.id===id));
+  $('bg').classList.add('open'); document.body.classList.add('lock');
+  const s = $(id); s.scrollTop = 0; const m = s.querySelector('.d-main'); if (m) m.scrollTop = 0;
+  s.focus({preventScroll:true});
+}
+function closeSheets(){
+  document.querySelectorAll('.sheet').forEach(s => s.classList.remove('open'));
+  $('bg').classList.remove('open'); document.body.classList.remove('lock');
+  const back = lastFocus && (lastFocus.isConnected ? lastFocus : lastFocus.dataset.open && document.querySelector(`[data-open="${lastFocus.dataset.open}"]`));
+  if (back) back.focus({preventScroll:true});
+}
+function pick(id){ cur().pkg = id; renderPackages(); update(); }
+function setN(i, v, typing){
+  const g = state.groups[i], min = isSplit() ? 0 : CONFIG.minTotal;
+  v = Math.round(Number(v));
+  if (typing && !(v>=min && v<=CONFIG.maxPerGroup)) return;      // let people finish typing
+  g.n = Math.max(min, Math.min(CONFIG.maxPerGroup, v||0));
+  if (!typing) document.querySelector(`[data-n="${i}"]`).value = g.n;
+  update();
+}
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.split){ const inHint = b.closest('.hint'); toggleSplit(d.split); if (inHint) document.querySelector('.split [data-split="sex"]').focus({preventScroll:true}); }
+  else if (d.group){ state.active = +d.group; renderPackages(); document.querySelector(`[data-group="${d.group}"]`).focus({preventScroll:true}); }
+  else if (d.step) setN(+d.i, state.groups[d.i].n + (+d.step));
+  else if ('contact' in d){ renderContact(); openSheet('contactSheet'); }
+  else if (d.open) showDetail(d.open);
+  else if (d.pick){ pick(d.pick); document.querySelector(`[data-pick="${d.pick}"]`).focus({preventScroll:true}); }
+  else if (d.choose){ pick(d.choose); closeSheets(); }
+  else if (d.tab){ showDetail(d.tab); $('detailSheet').querySelector(`[data-tab="${d.tab}"]`).focus({preventScroll:true}); }
+  else if (d.pan) swapDetail(() => state.open.has(d.pan) ? state.open.delete(d.pan) : state.open.add(d.pan), `[data-pan="${d.pan}"]`);
+  else if ('all' in d) swapDetail(() => { const p = pkgById(state.view); state.open = new Set(p.panels.every(k=>state.open.has(k)) ? [] : p.panels); }, '[data-all]');
+  else if (d.addon){ state.addons.has(d.addon) ? state.addons.delete(d.addon) : state.addons.add(d.addon); b.setAttribute('aria-checked', state.addons.has(d.addon)); update(); }
+  else if ('review' in d){ renderReview(); openSheet('reviewSheet'); }
+  else if ('request' in d) renderRequest();
+  else if ('copy' in d) copySummary(b);
+  else if ('close' in d) closeSheets();
+});
+$('bg').onclick = closeSheets;
+document.addEventListener('keydown', e => {
+  const s = document.querySelector('.sheet.open'); if (!s) return;
+  if (e.key==='Escape') closeSheets();
+  if (e.key==='Tab'){
+    const f = [...s.querySelectorAll('button:not(:disabled),textarea,a[href]')].filter(x => x.offsetParent);
+    const first = f[0], last = f[f.length-1], a = document.activeElement;
+    if (e.shiftKey && (a===first || a===s)){ e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && a===last){ e.preventDefault(); first.focus(); }
+  }
+});
+wide.addEventListener('change', () => { if (state.view) renderDetail(); });
+$('hc').addEventListener('input', e => e.target.id==='hcRange' ? setN(0, e.target.value) : setN(+e.target.dataset.n, e.target.value, true));
+$('hc').addEventListener('focusout', e => { if (e.target.dataset.n) setN(+e.target.dataset.n, e.target.value); });
+
+const ps = CONFIG.packages.map(p => p.params);
+$('statParams').textContent = Math.min(...ps) + ' to ' + Math.max(...ps);
+$('statPkgs').textContent = CONFIG.packages.length;
+$('marquee').innerHTML = Array(12).fill(['Nutrition consultation included','Final rates confirmed on your numbers']).flat().map(t => `<span class="marquee-item"><i></i>${t}</span>`).join('');
+$('incl').innerHTML = CONFIG.included.map(i => `<li>${tick('#1F6B57')}<span><b>${i.name}</b><span>${i.sub}</span>${i.demo?`<a class="demo" href="${i.demo}" target="_blank" rel="noopener">${i.demoText}${OUT}</a>`:''}</span></li>`).join('');
+renderPackages(); renderAddons(); renderHc(); update();
+</script>
+</body>
+</html>
