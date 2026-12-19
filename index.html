@@ -382,7 +382,7 @@ h1{margin-top:44px}
 .letter{margin:18px 0 16px;background:#fff;border-radius:20px;box-shadow:0 1px 2px rgba(11,38,34,.04),0 22px 44px -26px rgba(11,38,34,.35);overflow:hidden}
 .l-head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 14px;padding:15px 20px;border-bottom:1px solid var(--line);font-size:13.5px;color:var(--muted);background:linear-gradient(180deg,#FBFAF7,#fff)}
 .l-head b{color:var(--ink);font-weight:500}
-.l-body{padding:6px 20px 20px;font-size:14.5px;line-height:1.55;max-height:min(34vh,340px);overflow-y:auto;font-variant-numeric:tabular-nums}
+.l-body{padding:6px 20px 20px;font-size:14.5px;line-height:1.55;max-height:min(28vh,300px);overflow-y:auto;font-variant-numeric:tabular-nums}
 .l-body p{margin-top:13px}
 .l-body .l-sec{margin-top:20px;font-size:13px;font-weight:600;color:var(--mint-deep)}
 .l-row{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--line)}
@@ -395,7 +395,12 @@ h1{margin-top:44px}
 .alt a,.alt button{min-height:44px;display:flex;align-items:center;justify-content:center;border-radius:999px;background:rgba(11,38,34,.06);color:var(--ink);font-size:14.5px;font-weight:500;text-decoration:none;transition:background .2s}
 .alt a:hover,.alt button:hover{background:rgba(11,38,34,.1)}
 .alt-note{text-align:center;margin:12px 0 0}
-@media(min-width:520px){.flds{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.fld em{display:block;font-style:normal;font-size:12px;color:#CC203B;min-height:0}
+.fld em:empty{display:none}
+.fld.bad{box-shadow:0 0 0 2px #CC203B}
+.req [aria-disabled=true]{opacity:.42}
+.req .cta[aria-disabled=true]{cursor:not-allowed}
+@media(min-width:520px){.flds{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:680px){#reviewSheet{width:min(640px,calc(100vw - 48px))}}
 </style>
 </head>
@@ -738,13 +743,20 @@ function renderReview(){
 }
 const esc = t => String(t).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const pn = p => p.name.replace(' · ', ' ');
-const me = { name:'', company:'', phone:'' };
+const me = { name:'', company:'', email:'', phone:'' };
+const CHECK = {
+  name:    v => v.trim().length >= 2 || 'Enter your name',
+  company: v => v.trim().length >= 2 || 'Enter your company',
+  email:   v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) || 'Enter a valid work email',
+  phone:   v => v.replace(/\D/g,'').length >= 10 || 'Enter a valid phone number'
+};
+const problems = () => Object.keys(CHECK).filter(k => CHECK[k](me[k]) !== true);
 /* one model, written out as plain text, as an HTML email and as the preview */
 function request(){
   const c = calc(), co = me.company.trim();
   const pk = c.rows.map(({g,p}) => ({ who: isSplit() ? `${gName(g)} (${num(g.n)})` : `${num(g.n)} employees`, what:`${pn(p)}, ${p.params} parameters`, calc:`${num(g.n)} × ${inr(p.price)}`, amt:inr(p.price*g.n) }));
   const ex = c.addons.map(a => ({ who:a.name, what:'', calc:`${num(c.hc)} × ${inr(a.price)}`, amt:inr(a.price*c.hc) }));
-  const sign = [me.name, co, me.phone].map(x => x.trim()).filter(Boolean);
+  const sign = [me.name, co, me.email, me.phone].map(x => x.trim()).filter(Boolean);
   return {
     subject: `Proposal request: SuperShyft health programme for ${co || 'our team'}, ${num(c.hc)} employees`,
     hello: 'Hello SuperShyft team,',
@@ -780,18 +792,20 @@ function renderContact(){
     <div class="ways"><a href="${mail(n+' enquiry', `Hello SuperShyft team,\n\nWe would like to know more about the ${n.toLowerCase()} for ${num(total())} employees.\n`)}">Email<b>${k.email}</b></a><a href="tel:${k.phone.replace(/ /g,'')}">Phone<b>${k.phone}</b></a></div>
     <button class="ghost" data-close>Close</button></div>`;
 }
-const field = (k, label, type, auto) => `<label class="fld"><span>${label}</span><input data-f="${k}" type="${type}" autocomplete="${auto}" value="${esc(me[k])}"></label>`;
+const field = (k, label, type, auto) => `<label class="fld" id="f-${k}"><span>${label}</span><input data-f="${k}" type="${type}" autocomplete="${auto}" required aria-required="true" aria-describedby="e-${k}" value="${esc(me[k])}"><em id="e-${k}"></em></label>`;
+let tried = false;
 function renderRequest(){
   $('reviewSheet').innerHTML = `<div class="x-hold"><button class="x" data-close aria-label="Close">${X}</button></div><div class="sheet-in req">
-    <h2>Send your request</h2><p class="sub">Add your details and send it from your email. We reply with a formal proposal and confirmed rates.</p>
-    <div class="flds">${field('name','Your name','text','name')}${field('company','Company','text','organization')}${field('phone','Phone','tel','tel')}</div>
+    <h2>Send your request</h2><p class="sub">Fill in all four details, then send it from your email. We reply with a formal proposal and confirmed rates.</p>
+    <div class="flds">${field('name','Your name','text','name')}${field('company','Company','text','organization')}${field('email','Work email','email','email')}${field('phone','Phone','tel','tel')}</div>
     <article class="letter" aria-label="Email preview">
       <div class="l-head"><span>To</span><b>${CONFIG.contact.email}</b><span>Subject</span><b id="lSub"></b></div>
       <div class="l-body" id="lBody"></div>
     </article>
     <a class="cta full" id="mailGo">Email us</a>
     <div class="alt"><a id="gmGo" target="_blank" rel="noopener">Gmail</a><a id="olGo" target="_blank" rel="noopener">Outlook</a><button data-copy>Copy email</button></div>
-    <p class="q-note alt-note">If no email app opens, use Gmail, Outlook or Copy email.</p></div>`;
+    <p class="q-note alt-note" id="reqNote" aria-live="polite"></p></div>`;
+  tried = false;
   refreshLetter();
   $('reviewSheet').focus();
 }
@@ -805,7 +819,19 @@ function refreshLetter(){
   $('mailGo').href = `mailto:${to}?subject=${e(q.subject)}&body=${e(t)}`;
   $('gmGo').href = `https://mail.google.com/mail/?view=cm&fs=1&to=${e(to)}&su=${e(q.subject)}&body=${e(t)}`;
   $('olGo').href = `https://outlook.office.com/mail/deeplinkcompose?to=${e(to)}&subject=${e(q.subject)}&body=${e(t)}`;
+  showChecks();
 }
+function showChecks(){
+  const bad = problems(), ready = !bad.length;
+  document.querySelectorAll('.req .cta, .alt > *').forEach(a => a.setAttribute('aria-disabled', !ready));
+  Object.keys(CHECK).forEach(k => { const on = tried && bad.includes(k); $('f-'+k).classList.toggle('bad', on); $('e-'+k).textContent = on ? CHECK[k](me[k]) : ''; });
+  $('reqNote').textContent = ready ? 'Opens in your mail app with everything filled in. If none opens, use Gmail, Outlook or Copy email.' : 'Fill in all four details to send your request.';
+}
+/* block sending until every field is valid */
+document.addEventListener('click', e => {
+  const a = e.target.closest('.req .cta, .alt > *'); if (!a) return;
+  if (problems().length){ e.preventDefault(); e.stopImmediatePropagation(); tried = true; showChecks(); $('reviewSheet').querySelector(`[data-f="${problems()[0]}"]`).focus(); }
+}, true);
 async function copySummary(btn){
   const text = `Subject: ${request().subject}\n\n${emailText()}`, html = emailHtml();
   let ok = false;
